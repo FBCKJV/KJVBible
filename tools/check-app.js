@@ -126,6 +126,21 @@ check('versions agree (sw.js and What\'s New)', async () => {
   assert(html.includes(`data-wn="${wn}"`), `no What's New item for ${wn}`);
 }, {noPage: true});
 
+check('the morning notification sends the same Verse of the Day as the app, every day', async () => {
+  // The workflow keeps its own copy of the 365 verses (bash arrays); it must match VOD in index.html
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/daily-verse.yml'), 'utf8');
+  const vod = [...html.match(/const VOD=\[([\s\S]*?)\];/)[1].matchAll(/\{b:'([^']+)',c:(\d+),v:(\d+)\}/g)].map(m => `${m[1]} ${m[2]}:${m[3]}`);
+  const arr = n => wf.match(new RegExp(`\\b${n}=\\(([^)]*)\\)`))[1];
+  const books = [...arr('BOOKS').matchAll(/"([^"]+)"/g)].map(m => m[1]), chs = arr('CHAPTERS').trim().split(/\s+/), vs = arr('VERSES').trim().split(/\s+/);
+  const sent = books.map((b, i) => `${b} ${chs[i]}:${vs[i]}`);
+  assert(vod.length === 365 && wf.includes('VOD_COUNT=365'), `the app has ${vod.length} verses of the day; the notification expects 365`);
+  assert(sent.length === vod.length, `the notification lists ${sent.length} verses, the app ${vod.length}`);
+  const day = i => new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(5, 10);
+  const off = vod.map((r, i) => r === sent[i] ? null : `${day(i)} app ${r}, notification ${sent[i]}`).filter(Boolean);
+  assert(!off.length, `they differ on ${off.length} day(s): ${off.join('; ')}`);
+}, {noPage: true});
+
 check('every classic map has its picture and is kept for offline use', async () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const list = (html.match(/const MAPS=\[([\s\S]*?)\n\];/) || [])[1] || '', files = [...list.matchAll(/f:'([^']+)'/g)].map(m => m[1]);
