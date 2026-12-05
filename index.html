@@ -2638,7 +2638,7 @@ body.light #home-watermark{
       <!-- Tips -->
       <div class="tips-section">
         <div class="tips-section-lbl">💡 Tips & Shortcuts</div>
-        <div class="tip-row"><span class="tip-ico">⚙</span><span class="tip-txt"><strong>The ⚙ gear</strong> (top-right) holds all your settings — text size, day / night / sepia theme, reading font, line spacing, audio options, offline download, and your backup code — and, at the top, these tips and <strong>📤 Share this app</strong> (a QR code to hand the app to someone)</span></div>
+        <div class="tip-row"><span class="tip-ico">⚙</span><span class="tip-txt"><strong>The ⚙ gear</strong> (top-right) holds all your settings — text size, day / night / sepia theme, reading font, line spacing, audio options, offline download (the Bible and every study tool, for use with no internet), and your backup code — and, at the top, these tips and <strong>📤 Share this app</strong> (a QR code to hand the app to someone)</span></div>
         <div class="tip-row"><span class="tip-ico">📝</span><span class="tip-txt"><strong>The 📝 notebook</strong> (top bar) keeps your sermon and study notes. Tap <strong>📝＋</strong> on any verse, search result, hymn, word, person, place, map or timeline event to add it to the study you have open; select several verses to add a whole passage. Headings, outlines, quote boxes, bold and italic; share as text, <strong>📋 Copy</strong> it with its bold, italics and headings (paste into a Google Doc, an email or Telegram on a computer; each verse comes as its reference in bold and the words in italics), copy it as Markdown (for Claude or a slide maker), or print to PDF from ☰ Studies.</span></div>
         <div class="tip-row"><span class="tip-ico">📖</span><span class="tip-txt"><strong>Tap a verse</strong> to open its card — highlight it (<strong>✏️</strong> gives each colour a meaning), <strong>🔖 Save</strong> it to a list, write a Note, add it to a study, <strong>🎦 Present</strong> it or make a <strong>📸 Screenshot</strong>. <strong>Tap any word of the verse</strong> for its meaning. Below the verse are the <strong>📛 names</strong> in it (people and places), its <strong>🔗 cross-references</strong> (tap the heading to fold them away), the doctrines that cite it, a <strong>🧭 When &amp; where</strong> fold when the verse is a timeline event or a stop on a journey, a <strong>🎵 hymn</strong> built on the verse when there is one, and <strong>🔤 Hebrew words</strong> (Greek in the New Testament), folded until you open them. <strong>✕ Close</strong> is at the top right, or tap outside the card</span></div>
         <div class="tip-row"><span class="tip-ico">📜</span><span class="tip-txt"><strong>The titles of the Psalms</strong> — 116 Psalms open with their title, above verse 1, as in a printed King James Bible (<em>“A Psalm of David, when he fled from Absalom his son”</em>), and Psalm 119 has its Hebrew letters over each part. The title is part of the text but not a numbered verse, so copying or sharing the whole chapter starts at verse 1. Where a title tells when the Psalm was written, tap <strong>📜</strong> under it for the passages that tell the story and the people in it; <strong>📅</strong>, <strong>🧭</strong> and <strong>📍 Where</strong> above it follow that history. Search, the people and the places find the titles too (<em>Doeg</em> → Psalm 52)</span></div>
@@ -2814,12 +2814,13 @@ body.light #home-watermark{
             <div id="offline-progress-lbl" style="font-size:12px;color:var(--text-m)">Downloading…</div>
           </div>
           <div id="offline-btns" style="display:flex;gap:8px;margin-top:10px">
-            <button id="offline-download-btn" onclick="startOfflineDownload()" style="flex:1;background:var(--gold);color:var(--bg);border:none;border-radius:8px;padding:9px;font-size:13px;font-weight:600;cursor:pointer">⬇ Download All 66 Books</button>
+            <button id="offline-download-btn" onclick="startOfflineDownload()" style="flex:1;background:var(--gold);color:var(--bg);border:none;border-radius:8px;padding:9px;font-size:13px;font-weight:600;cursor:pointer">⬇ Download Everything</button>
             <button id="offline-clear-btn" onclick="clearOfflineCache()" style="display:none;background:var(--surface);border:1px solid var(--border);color:var(--text-d);border-radius:8px;padding:9px;font-size:13px;cursor:pointer">✕ Clear</button>
           </div>
+          <div id="offline-kept" style="display:none;margin-top:8px;font-size:12px;color:var(--text-m);line-height:1.45"></div>
           <div style="margin-top:8px;font-family:'Crimson Pro',serif;font-size:13px;color:var(--text-m);line-height:1.5">
-            Bible chapters are fetched on demand. Download all 66 books (~3MB) so chapters open instantly without internet.
-            <br><strong style="color:var(--gold)">Tip:</strong> Download on Wi-Fi before travelling or areas with poor signal.
+            The 66 books of the Bible (about 5 MB) are saved on this device by themselves soon after the app is first opened. The button above also saves the study tools (Strong's, the dictionary, cross references, topics, people, places, the Bible lands map, journeys, the timeline and hymns), about 35 MB more, so they open without internet too. The audio Bible always needs a connection.
+            <br><strong style="color:var(--gold)">Tip:</strong> Download on Wi-Fi before travelling or going where the signal is poor. On a computer, install the app first (see <em>Add to Home Screen</em> in Tips &amp; Help) so the browser keeps what you save.
           </div>
         </div>
       </div>
@@ -3616,6 +3617,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   // Save all books on the device once the app has settled (see backgroundCacheBooks)
   cleanOldBibleCaches();
   setTimeout(backgroundCacheBooks, 8000);
+  // The installed app asks the browser to keep what it saves (see keepOfflineStorage)
+  if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) keepOfflineStorage();
   // Seed history stack
   history.replaceState({screen:'books'}, '', '');
   showScreen('books', false);
@@ -7615,6 +7618,14 @@ function leaveVPopThen(fn){
   }
 }
 
+// Deletes the copies of a data file saved under an older ?v= version.
+function pruneOldCopies(cache, url){
+  const base = url.split('?')[0];
+  return cache.keys().then(keys => keys
+    .filter(k => k.url.includes(base) && !k.url.endsWith(url))
+    .forEach(k => cache.delete(k))).catch(()=>{});
+}
+
 // JSON data files saved on the device on first use (like the Bible books).
 // The URL carries a version, so a rebuilt file replaces the old copy.
 const _jsonLoads = {};
@@ -7630,12 +7641,7 @@ function loadCachedJSON(url){
     }
     const r = await fetch(url);
     if(!r.ok) throw new Error('http ' + r.status);
-    if(cache){
-      const base = url.split('?')[0];
-      cache.put(url, r.clone()).then(() => cache.keys()).then(keys => keys
-        .filter(k => k.url.includes(base) && !k.url.endsWith(url))
-        .forEach(k => cache.delete(k))).catch(()=>{});
-    }
+    if(cache) cache.put(url, r.clone()).then(() => pruneOldCopies(cache, url)).catch(()=>{});
     return await r.json();
   })().catch(e => { delete _jsonLoads[url]; throw e; }));
 }
@@ -9314,7 +9320,7 @@ function wmMount(el, pins, opts = {}){
   pins = pins.filter(Boolean);
   el.classList.add('wm');
   el.innerHTML = '<div class="wm-credit">Map: Natural Earth</div><div style="display:flex;align-items:center;justify-content:center;height:100%;color:#5b4426;font-family:Georgia,serif;font-style:italic">Drawing the map…</div>';
-  Promise.all([loadLands(), loadPlaces()]).then(() => wmDraw(el, pins, opts)).catch(() => { el.innerHTML = '<div style="padding:20px;text-align:center;color:#5b4426">Map unavailable offline until it has loaded once.</div>'; });
+  Promise.all([loadLands(), loadPlaces()]).then(() => wmDraw(el, pins, opts)).catch(() => { el.innerHTML = '<div style="padding:20px;text-align:center;color:#5b4426">Map unavailable offline until it has loaded once. ⚙ → Offline Reading → Download Everything saves it.</div>'; });
 }
 function wmDraw(el, pins, opts){
   // Places sharing one site become one pin ("Pi-hahiroth & Baal-zephon")
@@ -10619,7 +10625,7 @@ async function renderJourneyList(){
   const el = document.getElementById('jr-list');
   if(!el || el.dataset.done) return;
   const list = await loadJourneys().catch(() => null);
-  if(!list){ el.innerHTML = '<div style="font-size:13px;color:var(--text-m)">Journeys unavailable offline until they have loaded once.</div>'; return; }
+  if(!list){ el.innerHTML = '<div style="font-size:13px;color:var(--text-m)">Journeys unavailable offline until they have loaded once. ⚙ → Offline Reading → Download Everything saves them.</div>'; return; }
   const nt = j => BOOKS.indexOf(j.s[0].r.slice(0, j.s[0].r.lastIndexOf(' '))) >= 39;
   const item = j => `<button class="jr-item" onclick="openJourney('${j.id}')"><span><b>${escapeHtml(j.t)}</b><small>${escapeHtml(j.r)} · ${jrDates(j)} · ${j.s.length} stops${j.g ? ` · ${j.g.length > 1 ? j.g.length + ' disputed sites' : 'two views of a disputed site'}` : ''}</small></span><i>›</i></button>`;
   el.innerHTML = `<div class="jr-sub">Old Testament</div><div class="jr-list">${list.filter(j => !nt(j)).map(item).join('')}</div>`
@@ -14892,7 +14898,7 @@ const TOOL_TIPS = {
     ['⚖️', '<strong>Disputed sites</strong> such as mount Sinai, Ur, Golgotha, Ai and Sodom show both views, on the journeys and on the place pages'],
     ['📜', '<strong>📜 Classic maps</strong> are 19th-century atlas plates, with a map of the <strong>local churches of the Bible</strong> (A.D. 70), with its own 🧭 journey; open one full screen and tap 📝 to add it to your study, or 📤 to send it to someone. Below it, <strong>📖 Verses, places &amp; journeys</strong> opens the passages it shows, the journeys drawn on it and the places those verses name'],
     ['📖', 'In the reader, <strong>📍 Where</strong> maps the places in the chapter, and a <strong>🧭</strong> button opens a journey that passes through it'],
-    ['📶', 'Maps work offline once they have loaded'],
+    ['📶', 'Maps work offline once they have loaded, or after <strong>⚙ → Offline Reading → Download Everything</strong>'],
   ]},
   timeline: {i:'📅', t:'Timeline', tips:[
     ['📖', '<strong>Tap an event</strong> to read it. Dates follow Archbishop Ussher’s chronology (1650) and are approximate'],
@@ -15234,6 +15240,71 @@ function cleanOldBibleCaches(){
 
 let _offlineDownloading = false;
 let _bgDownload = null; // the background download, if one is running
+
+// The study tools' data files, with the very URLs (and ?v= versions) the
+// tools ask loadCachedJSON for, so a file saved here is the one a tool opens.
+// Strong's keeps SG_SHARD entries to a file: Greek to G5624 (12 files),
+// Hebrew to H8674 (18). tools/check-app.js checks this list against the
+// folders, so a new data file must be added here.
+const SG_FILES = {G: 12, H: 18};
+function offlineToolFiles(){
+  const f = [NAVES_URL, PEOPLE_URL, PLACES_URL, SAY_URL,
+    `timeline.json?v=${TIMELINE_VERSION}`, `hymns.json?v=${HYMNS_VERSION}`,
+    `bible-lands.json?v=${LANDS_VERSION}`, `journeys.json?v=${JOURNEYS_VERSION}`,
+    `verse-index.json?v=${VERSE_INDEX_VERSION}`, `hymn-index.json?v=${HYMN_INDEX_VERSION}`];
+  for(const c of 'abcdefghijklmnopqrstuvwxyz') f.push(`dictionary/${c}.json?v=${DICT_VERSION}`);
+  for(const L in SG_FILES){
+    f.push(`strongs/${L}.json?v=${SG_VERSION}`);
+    for(let k = 0; k < SG_FILES[L]; k++) f.push(`strongs/${L}${k}.json?v=${SG_VERSION}`);
+  }
+  for(let b = 0; b < BOOKS.length; b++) f.push(`treasury/${b}.json?v=${TSK_VERSION}`, `strongs/v/${b}.json?v=${SG_VERSION}`);
+  return f;
+}
+// What a study-tool file is called on the progress line.
+function offlineToolName(url){
+  const n = [['dictionary/','the Dictionary'],['strongs/',"Strong's"],['treasury/','cross references'],['naves','topics'],
+    ['people','people'],['places','places'],['pronounce','names said aloud'],['timeline','the timeline'],['hymn','hymns'],
+    ['bible-lands','the Bible lands map'],['journeys','journeys'],['verse-index','verse links']].find(([k]) => url.startsWith(k));
+  return n ? n[1] : 'study tools';
+}
+// Saves one study-tool file as-is (not parsed). Resolves to true when saved.
+async function saveToolFile(url, cache){
+  try{
+    const r = await fetch(url);
+    if(!r.ok || (r.headers.get('content-type')||'').includes('text/html')) return false;
+    await cache.put(url, r);
+    pruneOldCopies(cache, url);
+    return true;
+  }catch(e){ return false; }
+}
+// The books and study-tool files not yet on the device.
+async function offlineMissing(cache){
+  const books = [], tools = [];
+  for(const b of BOOKS) if(!(await cachedBookResponse(cache, b))) books.push(b);
+  for(const u of offlineToolFiles()) if(!(await cache.match(u))) tools.push(u);
+  return {books, tools};
+}
+
+// Asks the browser to keep what is saved even when the device runs short of
+// space (otherwise it may clear it, most of all in a plain browser tab).
+// Chrome, Edge and Safari decide quietly; Firefox may ask once, so it is
+// asked only on the Download button or in the installed app.
+function keepOfflineStorage(){
+  try{
+    if(!navigator.storage || !navigator.storage.persist) return Promise.resolve(false);
+    return navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => false);
+  }catch(e){ return Promise.resolve(false); }
+}
+async function showOfflineKept(anySaved){
+  const el = document.getElementById('offline-kept');
+  if(!el) return;
+  let kept = false;
+  try{ kept = !!(navigator.storage && navigator.storage.persisted && await navigator.storage.persisted()); }catch(e){}
+  el.style.display = anySaved ? 'block' : 'none';
+  el.textContent = kept ? '🔒 Kept on this device: the browser won’t clear it to make room.'
+    : 'If this device runs short of space, the browser may clear what is saved; it downloads again when you are back online.';
+}
+
 async function checkOfflineStatus(){
   const statusEl = document.getElementById('offline-status');
   const dlBtn    = document.getElementById('offline-download-btn');
@@ -15244,29 +15315,37 @@ async function checkOfflineStatus(){
     dlBtn.style.display = 'none'; return;
   }
   try {
-    const n = await countCachedBooks(await caches.open(BIBLE_CACHE));
-    if(n === BOOKS.length){
-      statusEl.textContent = `✅ Offline ready — all ${n} books saved`;
+    const {books, tools} = await offlineMissing(await caches.open(BIBLE_CACHE));
+    const nb = BOOKS.length - books.length, nt = offlineToolFiles().length, st = nt - tools.length;
+    if(!books.length && !tools.length){
+      statusEl.textContent = '✅ Offline ready — the whole Bible and every study tool saved';
       dlBtn.style.display  = 'none';
-      clrBtn.style.display = 'block';
-    } else if(n > 0){
-      statusEl.textContent = `⚠️ ${n}/${BOOKS.length} books saved${_offlineDownloading ? ' — downloading the rest…' : ''}`;
-      dlBtn.textContent    = '⬇ Complete Download';
+    } else if(!books.length){
+      statusEl.textContent = `✅ All ${nb} books saved · study tools ${Math.floor(st / nt * 100)}% saved`;
+      dlBtn.textContent    = '⬇ Save the Study Tools Too';
       dlBtn.style.display  = 'block';
-      clrBtn.style.display = 'block';
+    } else if(nb > 0){
+      statusEl.textContent = `⚠️ ${nb}/${BOOKS.length} books saved${_offlineDownloading ? ' — downloading the rest…' : ''}`;
+      dlBtn.textContent    = '⬇ Download Everything';
+      dlBtn.style.display  = 'block';
     } else {
       statusEl.textContent = 'Not downloaded — requires internet to read chapters';
+      dlBtn.textContent    = '⬇ Download Everything';
       dlBtn.style.display  = 'block';
-      clrBtn.style.display = 'none';
     }
+    clrBtn.style.display = (nb || st) ? 'block' : 'none';
+    showOfflineKept(nb || st);
   } catch(e){ statusEl.textContent = 'Cache unavailable'; }
 }
+// Download Everything: every book and study-tool file not yet saved, a few
+// at a time, with the progress bar.
 async function startOfflineDownload(){
   const btn      = document.getElementById('offline-download-btn');
   const progWrap = document.getElementById('offline-progress');
   const bar      = document.getElementById('offline-bar');
   const lbl      = document.getElementById('offline-progress-lbl');
   const statusEl = document.getElementById('offline-status');
+  keepOfflineStorage(); // asked at the tap, so a browser that asks can show its question
   if(_bgDownload){
     // A background download is already running — let it finish, then the
     // pass below shows progress and picks up anything it missed.
@@ -15278,22 +15357,36 @@ async function startOfflineDownload(){
   _offlineDownloading = true;
   btn.style.display  = 'none';
   progWrap.style.display = 'block';
+  bar.style.width = '0%';
   LS.set('kjv_no_autocache', false);
   try {
-    const failed = await cacheAllBooks((done, total, bookName) => {
-      bar.style.width = Math.round(done/total*100) + '%';
-      lbl.textContent = `${done}/${total} books — ${bookName}`;
-    });
+    const cache = await caches.open(BIBLE_CACHE);
+    const {books, tools} = await offlineMissing(cache);
+    const jobs = [...books.map(b => [b, () => downloadBook(b, cache)]),
+                  ...tools.map(u => [offlineToolName(u), () => saveToolFile(u, cache)])];
+    let done = 0, failed = 0, next = 0;
+    statusEl.textContent = 'Downloading…';
+    const worker = async () => {
+      while(next < jobs.length){
+        const [name, get] = jobs[next++];
+        if(!(await get())) failed++;
+        done++;
+        bar.style.width = Math.round(done / jobs.length * 100) + '%';
+        lbl.textContent = `${done}/${jobs.length} — ${name}`;
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
     progWrap.style.display = 'none';
     lbl.textContent = '';
     if(failed){
-      statusEl.textContent = `⚠️ ${failed} book${failed!==1?'s':''} didn't download — check your connection and try again`;
+      statusEl.textContent = `⚠️ ${failed} file${failed!==1?'s':''} didn't download — check your connection and try again`;
       btn.textContent = '⬇ Complete Download';
       btn.style.display = 'block';
     } else {
-      statusEl.textContent = '✅ Offline ready — all 66 books saved';
+      statusEl.textContent = '✅ Offline ready — the whole Bible and every study tool saved';
     }
     document.getElementById('offline-clear-btn').style.display = 'block';
+    showOfflineKept(true);
   } catch(e){
     statusEl.textContent = '⚠️ Download failed — check your connection and try again';
     btn.style.display = 'block';
@@ -15302,7 +15395,7 @@ async function startOfflineDownload(){
   _offlineDownloading = false;
 }
 async function clearOfflineCache(){
-  if(!(await appConfirm('Remove all cached Bible content? You\'ll need internet to read chapters again.', 'Remove', true))) return;
+  if(!(await appConfirm('Remove the saved Bible and study tools from this device? You\'ll need internet to read chapters and open the study tools again.', 'Remove', true))) return;
   try {
     await caches.delete(BIBLE_CACHE);
     LS.set('kjv_no_autocache', true); // don't silently download it all again
