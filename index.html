@@ -5735,12 +5735,13 @@ async function downloadBook(name, cache){
 }
 
 // Books whose file changed after people saved them on their phones (v1: a
-// stray space before "?", "God:for"; v2: the titles of the Psalms): fetched
+// stray space before "?", "God:for"; v2: the titles of the Psalms; v3:
+// "Je hoshaphat" in 2 Kings 8:16): fetched
 // again once, quietly, and the saved copy replaced only when the new one has
 // arrived — offline the old copy stays. Raise v and give the books the new v
 // when a book's file changes again; a phone fetches only the books changed
 // since it last caught up.
-const BOOK_FIXES = {v: 2, books: {Ecclesiastes: 1, Isaiah: 1, Joshua: 1, Leviticus: 1, Mark: 1, Revelation: 1, Psalms: 2}};
+const BOOK_FIXES = {v: 3, books: {Ecclesiastes: 1, Isaiah: 1, Joshua: 1, Leviticus: 1, Mark: 1, Revelation: 1, Psalms: 2, '2 Kings': 3}};
 async function refreshFixedBooks(){
   const had = LS.get('kjv_book_fix', 0) || 0;
   if(!('caches' in window) || had >= BOOK_FIXES.v) return;
