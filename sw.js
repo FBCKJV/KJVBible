@@ -8,7 +8,7 @@
 // Bump CACHE_NAME on every deploy (either kind) — it invalidates the cache
 // and is read back by the app (refreshAppVersion) for the Settings display.
 
-const CACHE_NAME = 'fbckjv-bible-v64.03';
+const CACHE_NAME = 'fbckjv-bible-v64.04';
 
 // Bible maps + the concordance and Bible-names indexes — bundled static
 // assets, precached so they work offline.
@@ -23,6 +23,8 @@ const MAP_ASSETS = [
   'backgrounds/morning.jpg?v=2','backgrounds/morning_land.jpg?v=2',
   'concordance.json',
   'bible-names.json',
+  // pictures that used to be written into index.html
+  'favicon.png','home-watermark.png','share-qr.png','card-logo.png',
 ];
 
 // Pre-cache the app shell on install (maps are best-effort so a missing
