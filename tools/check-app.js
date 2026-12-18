@@ -1459,6 +1459,64 @@ check('readable in every theme: verse numbers, small print and the Romans Road',
   }
 });
 
+check('Large print: big text on this device only, two columns on a tablet held sideways, 📖 Go to and Back', async (p, ctx, browser, base) => {
+  const c = await browser.newContext({viewport: {width: 1194, height: 834}});
+  try{
+    const q = await openApp(c, base);
+    // its own size, up to 48, and never carried by the restore code
+    const sz = await q.evaluate(() => { setLargePrint(true); for(let i = 0; i < 12; i++) changeFont(1);
+      return {lp: S.lpSize, fs: LS.get('kjv_fs', 18), font: getComputedStyle(document.documentElement).getPropertyValue('--font-v').trim(),
+        synced: SYNC_KEYS.filter(k => /^kjv_lp/.test(k))}; });
+    assert(sz.lp === 48 && sz.font === '48px', `A+ should reach 48 with Large print (${sz.lp}, ${sz.font})`);
+    assert(sz.fs === 18, `the normal, synced text size should be left alone (${sz.fs})`);
+    assert(!sz.synced.length, `Large print belongs to this device, not the restore code: ${sz.synced}`);
+    await q.evaluate(() => { for(let i = 0; i < 9; i++) changeFont(-1); });   // 30
+    await sleep(400); await q.evaluate(() => { showScreen('books'); jumpToRef('John 3:16'); }); await sleep(1000);
+    assert(await q.evaluate(() => document.querySelectorAll('#verses > .lp-page').length > 0), 'a chapter opened from Home should be in columns at once');
+    // a long chapter in pages of two columns, every verse whole and in a page
+    await q.evaluate(() => jumpToRef('Psalms 119:1')); await sleep(1800);
+    const cols = await q.evaluate(() => {
+      const scr = document.getElementById('screen-reader'), pages = [...document.querySelectorAll('#verses > .lp-page')];
+      const vb = [...document.querySelectorAll('#verses .vblock')];
+      return {on: document.body.classList.contains('lp-cols'), pages: pages.length, verses: vb.length,
+        outside: vb.filter(v => !v.closest('.lp-page')).length,
+        split: vb.filter(v => !v.classList.contains('lp-tall') && v.getClientRects().length > 1).map(v => v.dataset.ref).slice(0, 3),
+        tallest: Math.max(...pages.map(pg => pg.getBoundingClientRect().height)), screen: scr.clientHeight,
+        tab: getComputedStyle(document.getElementById('lp-tab')).display, bar: !!document.querySelector('#verses > #plan-endbar') };
+    });
+    assert(cols.on && cols.pages > 3, `Psalm 119 should be set in pages of two columns (${cols.pages})`);
+    assert(cols.verses === 176 && !cols.outside, `every verse in a page (${cols.verses} verses, ${cols.outside} outside)`);
+    assert(!cols.split.length, `no verse split between columns: ${cols.split}`);
+    assert(cols.tallest <= cols.screen * 1.15, `a page should be about a screenful (${Math.round(cols.tallest)} vs ${cols.screen})`);
+    assert(cols.tab === 'flex' && cols.bar, `📖 Go to on the edge (${cols.tab}), the chapter's end bar after the pages (${cols.bar})`);
+    // 📖 Go to → Romans → 8 → 28, then one Back to Psalm 119
+    await q.click('#lp-tab'); await sleep(400);
+    await q.click('#lp-nav .lp-b >> text=/^Romans$/'); await sleep(200);
+    await q.click('#lp-nav .lp-b >> text=/^8$/'); await sleep(900);
+    await q.click('#lp-nav .lp-nums .lp-b >> text=/^28$/'); await sleep(1200);
+    const went = await q.evaluate(() => ({at: `${S.book} ${S.ch + 1}`, nav: document.getElementById('lp-nav').classList.contains('on'), pages: document.querySelectorAll('#verses > .lp-page').length,
+      v28: Math.round(document.querySelector('#verses .vblock[data-ref="Romans 8:28"]').getBoundingClientRect().top)}));
+    assert(went.at === 'Romans 8' && !went.nav, `Go to should open Romans 8 and close (${JSON.stringify(went)})`);
+    assert(went.pages > 0, 'a chapter opened from Go to should be in columns at once');
+    assert(went.v28 >= 0 && went.v28 < 400, `verse 28 should be at the top of the screen (${went.v28})`);
+    await q.evaluate(() => history.back()); await sleep(1200);
+    assert(await q.evaluate(() => `${S.book} ${S.ch + 1}`) === 'Psalms 119', 'one Back should return to the chapter Go to was opened from');
+    // Back closes the panel and leaves the chapter as it was
+    await q.click('#lp-tab'); await sleep(300); await q.click('#lp-nav .lp-b >> text=/^Genesis$/'); await sleep(200);
+    await q.evaluate(() => history.back()); await sleep(500);
+    const closed = await q.evaluate(() => ({nav: document.getElementById('lp-nav').classList.contains('on'), at: `${S.book} ${S.ch + 1}`}));
+    assert(!closed.nav && closed.at === 'Psalms 119', `Back should close Go to and keep the chapter (${JSON.stringify(closed)})`);
+    // held upright, one column
+    await q.setViewportSize({width: 834, height: 1194}); await sleep(700);
+    assert(!(await q.evaluate(() => document.body.classList.contains('lp-cols') || !!document.querySelector('.lp-page'))), 'upright, the chapter should be one column');
+    // turned off: back to the normal size and layout
+    await q.setViewportSize({width: 1194, height: 834}); await sleep(500);
+    const off = await q.evaluate(() => { setLargePrint(false); return {font: getComputedStyle(document.documentElement).getPropertyValue('--font-v').trim(), pages: document.querySelectorAll('.lp-page').length, tab: getComputedStyle(document.getElementById('lp-tab')).display}; });
+    assert(off.font === '18px' && !off.pages && off.tab === 'none', `Large print off should restore the normal size and layout (${JSON.stringify(off)})`);
+    if(q._errors.length) throw new Error('page errors: ' + q._errors.join(' / '));
+  } finally { await c.close(); }
+});
+
 check('screenshots (light and dark)', async (p, ctx, browser, base) => {
   fs.mkdirSync(SHOT_DIR, {recursive: true});
   for(const theme of ['dark', 'light']){

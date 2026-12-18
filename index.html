@@ -2181,6 +2181,42 @@ body.light #home-watermark{
   .jr-nav button{padding:13px 8px;font-size:15px}
   .wm-ctl button{width:44px;height:44px;font-size:22px}
 }
+/* ── Large print ──
+   Two columns a screenful at a time on a wide screen held sideways; 📖 Go to
+   on the right edge; the reading width opens out to use the screen. */
+body.lp #reader-body{max-width:1500px}
+body.lp-cols #reader-body{padding-left:max(var(--reader-pad),3vw);padding-right:calc(max(var(--reader-pad),3vw) + 64px)}
+body.lp #ch-title{font-size:calc(var(--font-v) * 1.5)}
+body.lp .vnum{font-size:calc(var(--font-v) * .55);min-width:1.6em;padding-top:calc(var(--font-v) * .3)}
+.lp-page{column-count:2;column-gap:56px;column-rule:1px solid var(--border);column-fill:balance;padding-bottom:26px;margin-bottom:26px;border-bottom:2px solid var(--border)}
+.lp-page:last-of-type{border-bottom:none;margin-bottom:0}
+.lp-page > .vblock,.lp-page > .ps-head{break-inside:avoid}
+.lp-page > .vblock.lp-tall{break-inside:auto}
+#lp-tab{display:none;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:160;flex-direction:column;align-items:center;gap:6px;
+  padding:18px 12px;min-width:64px;background:var(--bg2);color:var(--gold);border:2px solid var(--gold-d);border-right:none;border-radius:16px 0 0 16px;
+  font-family:'IM Fell English',serif;font-size:19px;cursor:pointer;box-shadow:-4px 4px 18px rgba(0,0,0,.25)}
+#lp-tab span{font-size:26px}
+body.lp-reader:not(.side-open) #lp-tab{display:flex}
+body.lp-reader:has(#vpop.on) #lp-tab,body.lp-reader:has(#lp-nav.on) #lp-tab{display:none}
+#lp-nav{display:none;position:fixed;inset:0;z-index:520;background:rgba(0,0,0,.35);justify-content:flex-end}
+#lp-nav.on{display:flex}
+#lp-nav-inner{width:min(560px,94vw);height:100%;background:var(--bg2);border-left:2px solid var(--gold-d);display:flex;flex-direction:column;box-shadow:-12px 0 34px rgba(0,0,0,.35);animation:lpin .22s cubic-bezier(.16,1,.3,1)}
+@keyframes lpin{from{transform:translateX(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#lp-nav-inner{animation:none}}
+#lp-nav-hd{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border);padding-top:max(16px,env(safe-area-inset-top,0px))}
+#lp-nav-crumb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:'IM Fell English',serif;font-size:22px;color:var(--gold)}
+.lp-up,.lp-x{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;color:var(--text);font-size:18px;padding:10px 16px;min-height:52px;cursor:pointer}
+.lp-x{flex-shrink:0}
+#lp-nav-body{flex:1;overflow-y:auto;padding:14px 18px 40px;padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.lp-h{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-m);margin:14px 2px 10px}
+.lp-grid{display:grid;gap:10px}
+.lp-books{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.lp-nums{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.lp-b{min-height:64px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;color:var(--text);font-family:'Crimson Pro',serif;font-size:22px;padding:8px 10px;cursor:pointer;line-height:1.15}
+.lp-b.cur{border-color:var(--gold);color:var(--gold);font-weight:600}
+.lp-b:active{background:var(--bg3)}
+.lp-whole{width:100%;margin-bottom:14px;font-family:'IM Fell English',serif;color:var(--gold)}
+.lp-wait{font-size:20px;color:var(--text-m);padding:24px 4px}
 </style>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
@@ -2642,6 +2678,7 @@ body.light #home-watermark{
       <!-- Tips -->
       <div class="tips-section">
         <div class="tips-section-lbl">💡 Tips & Shortcuts</div>
+        <div class="tip-row"><span class="tip-ico">🔍</span><span class="tip-txt"><strong>Large print</strong> (⚙ Settings → Display) — very large text for those who need it, on that device only. On a tablet held sideways the chapter is set in two columns, a screenful at a time, and <strong>📖 Go to</strong> on the right edge chooses a book, chapter and verse with large buttons.</span></div>
         <div class="tip-row"><span class="tip-ico">⚙</span><span class="tip-txt"><strong>The ⚙ gear</strong> (top-right) holds all your settings — text size, day / night / sepia theme, reading font, line spacing, audio options, offline download, and your backup code — and, at the top, these tips and <strong>📤 Share this app</strong> (a QR code to hand the app to someone)</span></div>
         <div class="tip-row"><span class="tip-ico">📝</span><span class="tip-txt"><strong>The 📝 notebook</strong> (top bar) keeps your sermon and study notes. Tap <strong>📝＋</strong> on any verse, search result, hymn, word, person, place, map or timeline event to add it to the study you have open; select several verses to add a whole passage. Headings, outlines, quote boxes, bold and italic; share as text, <strong>📋 Copy</strong> it with its bold, italics and headings (paste into a Google Doc, an email or Telegram on a computer; each verse comes as its reference in bold and the words in italics), copy it as Markdown (for Claude or a slide maker), or print to PDF from ☰ Studies.</span></div>
         <div class="tip-row"><span class="tip-ico">📖</span><span class="tip-txt"><strong>Tap a verse</strong> to open its card — highlight it (<strong>✏️</strong> gives each colour a meaning), <strong>🔖 Save</strong> it to a list, write a Note, add it to a study, <strong>🎦 Present</strong> it or make a <strong>📸 Screenshot</strong>. <strong>Tap any word of the verse</strong> for its meaning. Below the verse are the <strong>📛 names</strong> in it (people and places), its <strong>🔗 cross-references</strong> (tap the heading to fold them away), the doctrines that cite it, a <strong>🧭 When &amp; where</strong> fold when the verse is a timeline event or a stop on a journey, a <strong>🎵 hymn</strong> built on the verse when there is one, and <strong>🔤 Hebrew words</strong> (Greek in the New Testament), folded until you open them. <strong>✕ Close</strong> is at the top right, or tap outside the card</span></div>
@@ -2752,6 +2789,13 @@ body.light #home-watermark{
             <button class="set-step" onclick="changeFont(-1)" aria-label="Smaller text">A−</button>
             <span id="set-font-label">18</span>
             <button class="set-step" onclick="changeFont(1)" aria-label="Larger text">A+</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div class="set-lbl">Large print<small>Very large text, on this device only. On a tablet held sideways the chapter is set in two columns, and 📖 Go to on the right edge finds any verse.</small></div>
+          <div class="set-ctrl" id="set-lp">
+            <button class="set-seg" data-v="on" onclick="setLargePrint(true)">On</button>
+            <button class="set-seg" data-v="off" onclick="setLargePrint(false)">Off</button>
           </div>
         </div>
         <div class="set-row col">
@@ -3224,6 +3268,13 @@ body.light #home-watermark{
 </div>
 
 <!-- BOTTOM NAV -->
+<button id="lp-tab" onclick="lpNavOpen()" aria-label="Go to a book, chapter and verse"><span>📖</span>Go to</button>
+<div id="lp-nav" onclick="if(event.target===this)closePopover('lp-nav')" role="dialog" aria-label="Go to">
+  <div id="lp-nav-inner">
+    <div id="lp-nav-hd"><div id="lp-nav-crumb"></div><button class="lp-x" onclick="closePopover('lp-nav')">✕ Close</button></div>
+    <div id="lp-nav-body"></div>
+  </div>
+</div>
 <div id="bot-nav" role="navigation" aria-label="Main">
   <button class="bn on" id="bn-books" onclick="showScreen('books')">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -3462,6 +3513,7 @@ const S={
   highlights:(x => x && typeof x === 'object' && !Array.isArray(x) ? x : {})(LS.get('kjv_hl',{})),
   notes:(x => x && typeof x === 'object' && !Array.isArray(x) ? x : {})(LS.get('kjv_notes',{})),
   fontSize:LS.get('kjv_fs',18),
+  largePrint:LS.get('kjv_lp',false), lpSize:LS.get('kjv_lp_fs',30),
   lineSpacing:LS.get('kjv_ls',1.78),
   margin:LS.get('kjv_margin',16),
   // Photo verse-card editing (upload-only): text placement, watermark, and the
@@ -3587,7 +3639,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   applyTheme(S.theme);
   applyFontFamily(S.fontFamily);
   S.cardTheme = (S.theme==='light'||S.theme==='sepia')?'light':'dark';
-  applyFont(S.fontSize);
+  applyFont(S.largePrint ? S.lpSize : S.fontSize);
+  applyLargePrint();
   applyLineSpacing(S.lineSpacing);
   applyMargin(S.margin);
   initCardGestures();
@@ -4194,7 +4247,8 @@ function renderReader(){
   updateHeaderState();
   addXRefMarkers();
   planReadWatch();
-  hintMaybe('reader', 1500);
+  lpLayout();
+  hintMaybe(S.largePrint ? 'lp' : 'reader', 1500);
 }
 
 /* ════ MULTI-SELECT ════ */
@@ -5380,6 +5434,8 @@ function showScreen(name, pushHistory=true){
   document.querySelectorAll('.screen').forEach(s=>{ s.inert = !s.classList.contains('on'); });
   document.getElementById('bn-'+name)?.classList.add('on');
   S.screen=name; updateHeaderState();
+  document.body.classList.toggle('lp-reader', !!S.largePrint && name === 'reader');
+  if(S.largePrint && name === 'reader') lpLayout();
   if(S._linkShown && name !== 'reader') linkRelease(); // left the shared chapter
   // Pause Scourby when leaving reader context
   if(name==='books'){
@@ -5420,7 +5476,7 @@ function updateContinueBanner(){
    tagged with its element id; every close routes back through history so the
    ✕, a backdrop tap and Back all consume that entry identically. The popstate
    handler below performs the matching dismissal. */
-const POPOVER_IDS = ['privacy-sheet','mk-sheet','hln-sheet','tour','ask-sheet','col-sheet','tt-pop','pres-overlay','glow-overlay','xref-pop','par-panel','share-pop','streak-panel','cl-overlay','nb-panel','wm-overlay','tl-panel'];
+const POPOVER_IDS = ['lp-nav','privacy-sheet','mk-sheet','hln-sheet','tour','ask-sheet','col-sheet','tt-pop','pres-overlay','glow-overlay','xref-pop','par-panel','share-pop','streak-panel','cl-overlay','nb-panel','wm-overlay','tl-panel'];
 // Order the cards were opened in: on a wide screen several can be open side
 // by side (the verse card beside the notebook), and Back closes the newest
 let LAYER_SEQ = 0;
@@ -15001,6 +15057,7 @@ document.addEventListener('DOMContentLoaded', ttRefresh);
    welcome screen; Skip is always there, and Tips & Help shows it again. */
 const HINTS = {
   home:     {i:'🏠', t:'Welcome to Home', b:'Cards with an arrow fold open when you tap them, and <b>›</b> takes you to a page. <b>Swipe the verse of the day</b> away if you don\'t want it today. Scroll down for <b>Search</b>, your <b>Reading Plans</b>, your <b>Notes</b> and <b>Sword Drill</b>.', at:'#home-search'},
+  lp:       {i:'🔍', t:'Large print', b:'Tap <b>📖 Go to</b> on the right edge to choose a book, a chapter and a verse. <b>A−</b> and <b>A+</b> in ⚙ Settings change the size. On a tablet held sideways the chapter reads down the left column, then the right.', at:'#lp-tab'},
   reader:   {i:'📖', t:'Reading a chapter', b:'<b>Tap any verse</b> to highlight it, save it or write a note. <b>Press and hold</b> a verse to pick several at once — to copy, share, save, screenshot or drill them together; tap more verses to add them (scroll freely, a drag picks nothing), and tap a blank spot or <b>✕ Cancel</b> when done. <b>Share</b> sends a link that opens the app on those verses (Select All for the whole chapter). At the end of every chapter, <b>✍️</b> opens your Reading Journal. In the Psalms, <b>🎧 Sung</b> opens that Psalm sung in the FBC Hymns app, and where a Psalm’s title tells when it was written, <b>📜</b> under the title opens the story.', at:'#verses .vblock'},
   vword:    {i:'📖', t:'What does this word mean?', b:'<b>Tap any word</b> of the verse for its meaning — Webster’s 1828, with the KJV note on top where there is one. Tap it again, or ✕, to close it.', at:'#vpop-txt'},
   verse:    {i:'🔖', t:'Keep this verse', b:'Tap a colour to <b>highlight</b> it (<b>✏️</b> gives each colour a meaning). <b>🔖 Save</b> puts it in a list of your own — a doctrine you share, verses for comfort, a lesson. <b>Note</b> keeps your thoughts beside it. When a hymn stands on the verse, <b>🎵 A hymn on this verse</b> opens it. <b>Add to Screenshot</b> gathers up to 3 verses, from anywhere, onto one picture.', at:'#pa-bm'},
@@ -17207,7 +17264,7 @@ function showWelcomeIfNeeded(){
 // of sw.js CACHE_NAME, and that's the cue to redo the one-page feature guide.
 // Bug-fix point releases (v23.01, v23.02 …) deliberately leave this untouched,
 // so the pop-up never fires for a fix. Each major version shows at most once.
-const WHATS_NEW_VERSION = 'v64';
+const WHATS_NEW_VERSION = 'v65';
 function showWhatsNewIfNeeded(){
   if(localStorage.getItem('kjv_whatsnew') === WHATS_NEW_VERSION) return; // already seen this batch
   // Brand-new users are seeing everything for the first time and get the
@@ -18014,7 +18071,122 @@ window.addEventListener('popstate', function(e){
 
 /* ════ SETTINGS ════ */
 function applyFont(sz){S.fontSize=sz;document.documentElement.style.setProperty('--font-v',sz+'px');const fl=document.getElementById('set-font-label');if(fl)fl.textContent=sz;}
-function changeFont(d){applyFont(Math.min(24,Math.max(13,S.fontSize+d)));LS.set('kjv_fs',S.fontSize);}
+function changeFont(d){
+  if(S.largePrint){ S.lpSize = Math.min(LP_MAX, Math.max(LP_MIN, S.lpSize + d * 2)); applyFont(S.lpSize); LS.set('kjv_lp_fs', S.lpSize); lpLayoutSoon(); return; }
+  const was = S.fontSize;
+  applyFont(Math.min(24,Math.max(13,S.fontSize+d)));LS.set('kjv_fs',S.fontSize);
+  if(d > 0 && was === 24) showToast('For bigger text, turn on Large print just below');
+}
+
+/* ════ LARGE PRINT ════
+   For readers who need very large text, often on a tablet: text up to
+   LP_MAX, its own size on this device (not carried by the restore code, so
+   a big tablet size never reaches the phone), and on a wide screen held
+   sideways the chapter in two columns a screenful at a time, like a
+   printed page: down the left column, then the right, then the next
+   screenful. No verse is split between columns. 📖 Go to, on the right
+   edge, picks a book, chapter and verse with large buttons. */
+const LP_MIN = 20, LP_MAX = 48;
+const LP_MQ = window.matchMedia('(min-width:900px) and (orientation:landscape)');
+function setLargePrint(on){
+  S.largePrint = !!on; LS.set('kjv_lp', S.largePrint);
+  applyFont(S.largePrint ? S.lpSize : LS.get('kjv_fs', 18));   // the normal size, kept apart from Large print's
+  applyLargePrint();
+  if(S.largePrint) showToast('Large print is on · A+ makes the text bigger still');
+}
+function applyLargePrint(){
+  document.body.classList.toggle('lp', S.largePrint);
+  document.body.classList.toggle('lp-reader', S.largePrint && S.screen === 'reader');
+  document.querySelectorAll('#set-lp .set-seg').forEach(b => b.classList.toggle('on', (b.dataset.v === 'on') === S.largePrint));
+  if(!S.largePrint && document.getElementById('lp-nav')?.classList.contains('on')) closePopover('lp-nav');
+  lpLayout();
+}
+// Wrap the chapter's verses into screen-high pages of two balanced columns
+function lpLayout(){
+  const c = document.getElementById('verses'); if(!c) return;
+  c.querySelectorAll(':scope > .lp-page').forEach(p => p.replaceWith(...p.childNodes));
+  document.body.classList.remove('lp-cols');
+  if(!S.largePrint || !LP_MQ.matches || S.screen !== 'reader') return;
+  const scr = document.getElementById('screen-reader');
+  const w = c.clientWidth, gap = 56;
+  if(w < 760) return;                       // too narrow for two columns of large text
+  const colW = Math.floor((w - gap) / 2);
+  const pageH = Math.max(300, scr.clientHeight - 90);
+  const items = [...c.children].filter(e => e.classList.contains('vblock') || e.classList.contains('ps-head'));
+  if(!items.length) return;
+  c.style.width = colW + 'px';              // measure each verse at column width
+  const hs = items.map(e => { const cs = getComputedStyle(e); return e.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom); });
+  c.style.width = '';
+  let page = [], h = 0;
+  const flush = () => { if(!page.length) return; const p = document.createElement('div'); p.className = 'lp-page'; page[0].before(p); page.forEach(e => p.appendChild(e)); page = []; h = 0; };
+  items.forEach((e, i) => {
+    e.classList.toggle('lp-tall', hs[i] > pageH);   // a verse taller than the screen may run on
+    if(page.length && h + hs[i] > pageH * 2 * 0.94) flush();
+    page.push(e); h += hs[i];
+  });
+  flush();
+  document.body.classList.add('lp-cols');
+}
+let _lpT = null;
+function lpLayoutSoon(){ clearTimeout(_lpT); _lpT = setTimeout(lpLayout, 120); }
+LP_MQ.addEventListener('change', lpLayoutSoon);
+// the reading area changes width: the verse card opens beside it, a panel, the window
+(function(){
+  const host = document.getElementById('reader-body'); if(!host || !window.ResizeObserver) return;
+  let w = 0;
+  new ResizeObserver(() => { const nw = host.clientWidth; if(nw !== w){ w = nw; if(S.largePrint) lpLayoutSoon(); } }).observe(host);
+})();
+window.addEventListener('resize', () => { if(S.largePrint) lpLayoutSoon(); });
+if(document.fonts) document.fonts.ready.then(() => { if(S.largePrint) lpLayoutSoon(); });
+
+/* ── 📖 Go to: book, chapter, verse with large buttons ──
+   Opens from the right edge of the chapter. Choosing a verse takes the
+   panel's own Back step, so one Back returns to the chapter it was opened
+   from, as the chapter picker does. */
+const LP_NAV = {book: null, ch: -1};
+function lpNavOpen(){
+  LP_NAV.book = null; LP_NAV.ch = -1;
+  lpNavRender();
+  openPopover('lp-nav');
+}
+function lpNavStep(book, ch){ LP_NAV.book = book; LP_NAV.ch = ch; lpNavRender(); document.getElementById('lp-nav-body').scrollTop = 0; }
+async function lpNavRender(){
+  const body = document.getElementById('lp-nav-body'), crumb = document.getElementById('lp-nav-crumb');
+  const btn = (label, js, cur) => `<button class="lp-b${cur ? ' cur' : ''}" onclick="${js}">${label}</button>`;
+  if(!LP_NAV.book){
+    crumb.innerHTML = '<span>Choose a book</span>';
+    const grid = list => `<div class="lp-grid lp-books">${list.map(b => btn(escapeHtml(b), `lpNavStep('${b.replace(/'/g, "\\'")}',-1)`, b === S.book)).join('')}</div>`;
+    body.innerHTML = `<div class="lp-h">Old Testament</div>${grid(BOOKS.slice(0, 39))}<div class="lp-h">New Testament</div>${grid(BOOKS.slice(39))}`;
+    return;
+  }
+  const bi = BOOKS.indexOf(LP_NAV.book), name = escapeHtml(LP_NAV.book), js = LP_NAV.book.replace(/'/g, "\\'");
+  if(LP_NAV.ch < 0){
+    crumb.innerHTML = `<button class="lp-up" onclick="lpNavStep(null,-1)">‹ Books</button><span>${name}: choose a chapter</span>`;
+    body.innerHTML = `<div class="lp-grid lp-nums">${Array.from({length: CH_COUNTS[bi]}, (_, i) => btn(i + 1, `lpNavStep('${js}',${i})`, LP_NAV.book === S.book && i === S.ch)).join('')}</div>`;
+    return;
+  }
+  crumb.innerHTML = `<button class="lp-up" onclick="lpNavStep('${js}',-1)">‹ ${name}</button><span>${escapeHtml(refShow(LP_NAV.book + ' ' + (LP_NAV.ch + 1)))}: choose a verse</span>`;
+  body.innerHTML = '<div class="lp-wait">One moment…</div>';
+  const data = await fetchBook(LP_NAV.book);
+  if(!data || !document.getElementById('lp-nav').classList.contains('on')) return;
+  const n = data.chapters[LP_NAV.ch].verses.length;
+  body.innerHTML = `<button class="lp-b lp-whole" onclick="lpNavGo(1)">Read from the beginning</button><div class="lp-grid lp-nums">${Array.from({length: n}, (_, i) => btn(i + 1, `lpNavGo(${i + 1})`)).join('')}</div>`;
+}
+async function lpNavGo(v){
+  const book = LP_NAV.book, ch = LP_NAV.ch;
+  const data = await fetchBook(book); if(!data) return;
+  document.getElementById('lp-nav').classList.remove('on');
+  S.book = book; S.ch = ch; S.bookData = data;
+  renderReader(); recordActivity();
+  if((history.state || {}).modal === 'lp-nav'){ showScreen('reader', false); history.replaceState({screen:'reader', book:S.book, ch:S.ch}, '', ''); }
+  else showScreen('reader');
+  setTimeout(() => {
+    const el = document.querySelector(`#verses .vblock[data-ref="${S.book} ${S.ch + 1}:${v}"]`);
+    if(!el) return;
+    if(v > 1) el.scrollIntoView({block:'start'}); else document.getElementById('screen-reader').scrollTop = 0;
+    el.style.outline = '2px solid var(--gold)'; setTimeout(() => el.style.outline = '', 2000);
+  }, 260);
+}
 
 /* ── Settings ── */
 function applyLineSpacing(v){
@@ -18054,6 +18226,7 @@ function openSettings(){
   showChurchMail();
   // reflect current values into the controls
   const fl=document.getElementById('set-font-label'); if(fl) fl.textContent=S.fontSize;
+  applyLargePrint();
   applyLineSpacing(S.lineSpacing);
   applyMargin(S.margin);
   applyFontFamily(S.fontFamily);
@@ -18202,6 +18375,15 @@ function closeSettings(e){
     <!-- Each item is tagged with the release it arrived in (data-wn). Someone
          who already saw an earlier pop-up only sees the items newer than it;
          someone who skipped a release sees everything since their last one. -->
+    <div class="wn-item" data-wn="v65" style="display:flex;align-items:flex-start;gap:13px;padding:12px 0;border-top:1px solid var(--border)">
+      <div style="font-size:24px;flex-shrink:0;width:30px;text-align:center">🔍</div>
+      <div>
+        <div style="font-family:'IM Fell English',serif;font-size:16px;color:var(--gold)">Large Print</div>
+        <div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--text);line-height:1.5">
+          For anyone who needs <strong>very large text</strong>: turn on <strong>Large print</strong> in ⚙ Settings → Display. On a tablet held sideways the chapter reads in <strong>two columns</strong>, a screenful at a time, and <strong>📖 Go to</strong> on the right edge finds any book, chapter and verse with large buttons.
+        </div>
+      </div>
+    </div>
     <div class="wn-item" data-wn="v64" style="display:flex;align-items:flex-start;gap:13px;padding:12px 0;border-top:1px solid var(--border)">
       <div style="font-size:24px;flex-shrink:0;width:30px;text-align:center">✨</div>
       <div>
