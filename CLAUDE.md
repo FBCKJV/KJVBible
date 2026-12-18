@@ -40,3 +40,88 @@ Before building a feature, or when changing one, answer these:
 ## Words
 
 Write the way the church speaks: warm, plain and reverent. Use KJV phrasing where it fits naturally ("keep them hidden in thine heart"). Name things by what people recognize (My Verses, Notes, Reading Journal), not by how they are built.
+
+---
+
+# Working in this repo
+
+## Finding your way in index.html
+`index.html` is ~18,600 lines and ~1.3 MB. **Never read it whole.** Find a feature by its banner comment and read only that range:
+
+```
+grep -n '════' index.html        # major sections (JS)
+grep -n '/\* ──' index.html       # sub-sections (CSS and JS)
+```
+
+Line numbers drift with every release, so search by banner name, not by number. Rough order of the file:
+
+| Part | Look for |
+|---|---|
+| CSS | `/* ─── VERSE BLOCKS ─── */` … `/* ── Home, Scripture first` |
+| HTML | sheets and overlays, incl. the `appSheet / appConfirm` sheet |
+| Core JS | `DATA`, `INIT`, `ROMAN'S ROAD DATA`, `BOOKS`, `VOD`, `HOME WIDGETS`, `SELECT BOOK`, `RENDER READER`, `MULTI-SELECT`, `SINGLE VERSE POPUP` |
+| Navigation and Back | `NAV`, `Back-button dismissal`, `Step aside, come back`, `Android / browser back button handler` |
+| Fetching text | `FETCH` (`bookFile()`, `BOOK_FIXES`) |
+| Search and study tools | `SEARCH`, `NAVE'S TOPICAL BIBLE`, `DID YOU MEAN`, `PEOPLE`, `PLACES`, `TREASURY OF SCRIPTURE KNOWLEDGE`, `BIBLE TIMELINE`, `HYMNS`, `STUDY NOTEBOOK`, `SEARCH HUB`, `WHERE IS THIS?`, `THE TITLES OF THE PSALMS`, `PRESENT MODE`, `VERSE GLOW`, `JOURNEYS`, `CONCORDANCE`, `DICTIONARY`, `STRONG'S HEBREW & GREEK`, `ENGLISH CONCORDANCE`, `HEAR IT`, `BIBLE NAMES` |
+| What people keep | `SAVED`, `MY VERSES`, reading plans, `DAYS IN THE WORD` (calendar and badges) |
+| Help | `TIPS & ADD TO HOME SCREEN`, `TIPS FOR EACH TOOL` (`TOOL_TIPS`), `HELPFUL HINTS & THE WELCOME TOUR` (`HINTS`) |
+| Offline, audio, alerts | `OFFLINE CACHE`, `SWORD DRILL CERTIFICATE`, `SCOURBY AUDIO PLAYER`, `CHAPTER PLAYER`, `NOTIFICATION BANNER` |
+| Accounts and settings | `ONBOARDING`, `FIREBASE SYNC` (`MERGE_STORES`, `SYNC_KEYS`, `WHATS_NEW_VERSION`), `SETTINGS` |
+
+Key constants: `POPOVER_IDS`, `HINTS`, `TOOL_TIPS`, `WHATS_NEW_VERSION`, `MERGE_STORES`, `SYNC_KEYS`, `VOD`, `BOOK_FIXES`, `SCOURBY_TS`, `SCOURBY_R2`, `FB_CONFIG`.
+
+## Editing
+- In Claude Code, edit `index.html` in place with small targeted edits. Don't rewrite or re-emit the whole file.
+- Keep all inline scripts parseable. `tools/check-app.js` checks every one.
+- External scripts are only Firebase (compat 10.12.0, Firestore) and OneSignal v16. Add no other libraries or frameworks.
+
+## The repository
+| Path | What it is |
+|---|---|
+| `index.html` | The whole app |
+| `sw.js` | Service worker: **network-first**; refreshes the cached shell on page loads and precaches the maps, backgrounds, `concordance.json` and `bible-names.json`. Leaves `kjv/` pages out of the cache |
+| `manifest.json`, icons | PWA install |
+| `OneSignalSDKWorker.js`, `OneSignalSDKUpdaterWorker.js` | Must stay at the root for push to work |
+| `bible/<Book>.json` | The KJV text, 66 files. Names drop spaces (`2Timothy.json`, see `bookFile()`). Psalms also carries `title` and Psalm 119's `heads` |
+| `kjv/` | ~1,250 generated plain chapter pages for search engines. Built, never hand-edited |
+| `sitemap.xml` | Generated with the chapter pages |
+| Root `*.json` | Reference data: concordance, naves, people, places, bible-lands, bible-names, journeys, timeline, hymns, hymn-index, verse-index, pronounce |
+| `dictionary/`, `strongs/`, `treasury/` | Split reference data loaded on demand (Webster 1828 + KJV notes, Strong's, Treasury) |
+| `maps/`, `backgrounds/` | Atlas plates and verse-card scenes |
+| `tools/` | Build scripts and their sources (below) |
+| `CHANGELOG.md` | Release history, newest first. Every release gets an entry |
+
+## Generated files: rebuild, don't hand-edit
+Each of these is written by a script in `tools/`. Change the source or the script, then rebuild:
+
+- `build-chapters.js` → `kjv/` and `sitemap.xml`
+- `build-concordance.js`, `build-naves.js`, `build-people.js`, `build-places.js`, `build-bible-lands.js`, `build-bible-names.js`, `build-timeline.js`, `build-treasury.js`, `build-strongs.js`, `build-webster.js`, `build-verse-index.js`, `build-pronounce.js` → the matching data files
+- `build-hymns.js` → `hymns.json` and `hymn-index.json` (source: `tools/hymns/list.js`, `texts.json`)
+- `build-hymn-recordings.js` → `tools/hymns/recordings.json`. It reads a **Hymns checkout beside this one** (`../Hymns/index.html`)
+- `build-psalm-titles.js` → writes titles into `bible/Psalms.json` without touching any verse (it checks)
+- `tools/journeys/*.py` → `journeys.json`
+- `tools/scourby/*.py` → the `SCOURBY_TS` table pasted into `index.html` (see `tools/scourby/README.md`)
+
+Sources in `tools/` (BibleData, OpenBible, Hitchcock, Nave's, Webster 1828) keep their licenses. `tools/geo/*.geojson` and `tools/check-shots/` are git-ignored.
+
+## Automations (`.github/workflows/`)
+- `daily-verse.yml` sends the Verse of the Day push at 10:00 UTC through OneSignal. **It contains its own copy of the `VOD` list** as BOOKS/CHAPTERS/VERSES arrays and reads verse text from `bible/<Book>.json` on GitHub. **Any change to `VOD` in index.html must be made in this workflow too**, in the same order, or the push and the app disagree.
+- `plan-nudge.yml` sends reading-plan reminders to devices tagged `plan_nudge` and `next_reading`. If you change those tags in the app, change the workflow.
+- The OneSignal API key lives only in GitHub Secrets (`ONESIGNAL_API_KEY`). The app ID and Firebase web config are public by design.
+
+## Things that break quietly
+- **Book text changes**: if a fix changes text in `bible/<Book>.json`, phones that saved that book keep the old copy until `BOOK_FIXES` says otherwise. Raise `BOOK_FIXES.v` and set that book's number, then rebuild `kjv/` so the chapter pages match.
+- **Never change a verse's text, number or position** to fit a feature. Highlights, notes, My Verses, Sword Drill, links and shared `#Book+ch:v` URLs all point at verses.
+- **Hymn numbers are permanent**: notes and shared links open a hymn by number. Add new hymns at the end.
+- **Shared links** (`#John+3:16`, `#John+3:3-5,8`, `#Ephesians+2`) and the Hymns app's `?psalm=` and `?song=` links are public. Keep them working.
+- **Cloud backup**: each restore-code record is one Firestore document (`users/<code>`) with a **1 MB limit**. New stored data must be merged item by item (`MERGE_STORES`) and must not push the record over the limit. `check-app.js` tests against a Firestore stand-in, never the live project.
+- **Scourby audio**: book-length MP3s on R2 (`SCOURBY_R2`). `SCOURBY_TS` gives each chapter's start and end. 1 Kings runs into 2 Kings and 1 Thessalonians into 2 Thessalonians, so their last chapters stop early on purpose. Don't "fix" those.
+- **Listening counts as reading** only for time really heard (at least half the chapter). Don't let skips or seeks count.
+- **Versions must agree**: `CACHE_NAME` in `sw.js` and `WHATS_NEW_VERSION` in index.html (major releases) are checked by `check-app.js`, and Settings shows the number from the cache name.
+
+## Before every push
+1. `node tools/check-app.js` (needs Playwright + Chromium). All ✓.
+2. `--shots` for anything visual; look at light, dark and sepia.
+3. Version bumped per the release rules above, and a CHANGELOG entry.
+4. Tips & Help, `TOOL_TIPS` and `HINTS` updated if behavior changed.
+5. If `VOD`, OneSignal tags, or a book's text changed: the workflow or `BOOK_FIXES` updated too.
