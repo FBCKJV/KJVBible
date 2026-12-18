@@ -6,6 +6,12 @@
 
 ## New Features
 
+### 🔍 Large Print (v65)
+- **For readers who need very large text**, often on a tablet: ⚙ Settings → Display → **Large print**. Text goes up to 48px (A+ steps by 2), where the normal range stops at 24. Large print and its size belong to **that device only**: they are not carried by the restore code, so a big size on a tablet never reaches the same person's phone (kjv_lp, kjv_lp_fs)
+- **Two columns on a tablet held sideways** (a screen at least 900px wide in landscape): the chapter is set a screenful at a time in two balanced columns, as in a printed Bible: down the left column, then the right, then scroll to the next screenful. No verse is split between columns (one taller than the screen may run on). The reading width opens out to use the screen. In portrait, on a phone, or with a panel open beside the chapter, it stays one column
+- **📖 Go to** on the right edge of a chapter (with Large print on): choose a book (Old and New Testament), a chapter and a verse, all with large buttons; *Read from the beginning* opens the chapter at verse 1. ‹ steps back a level, ✕ or Back closes it, and after choosing, one Back returns to the chapter you were reading
+- At the top of the normal text size, A+ points to Large print. A first-use hint, Tips & Help and What's New mention it; tools/check-app.js checks the size, the columns (every verse in a column, none split, pages no taller than the screen), Go to and Back
+
 ### ✨ Verse Glow & Phone Wallpapers (v64)
 - **✨ Verse Glow**: verses fade in one after another, large and full screen, for a lobby or captioning monitor before and after the service, a tablet in the kitchen or a phone on the nightstand. The screen is kept awake while it shows (Screen Wake Lock), and ⛶ fills the screen
 - **Which verses** (📚): every Verse of the Day verse, or a theme gathered from the Sword Drill categories with more verses added (Salvation, Comfort & Trust, Strength & Courage, Praise & Thanksgiving, the Lord Jesus Christ, the Word & Prayer, His Coming & Our Hope); or one of your **My Verses** lists, your **Sword Drill** verses, the study you have open, or the chapter you were reading. Chosen verses play in a fresh order each time round; your own play in your order
