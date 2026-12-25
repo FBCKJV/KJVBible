@@ -126,6 +126,12 @@ check('versions agree (sw.js and What\'s New)', async () => {
   assert(html.includes(`data-wn="${wn}"`), `no What's New item for ${wn}`);
 }, {noPage: true});
 
+check('the installed app may turn sideways (manifest.json)', async () => {
+  // An orientation here overrides the device's auto-rotate once the app is on the home screen
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
+  assert(!m.orientation, `manifest.json locks the installed app to ${m.orientation}`);
+}, {noPage: true});
+
 check('the morning notification sends the same Verse of the Day as the app, every day', async () => {
   // The workflow keeps its own copy of the 365 verses (bash arrays); it must match VOD in index.html
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
