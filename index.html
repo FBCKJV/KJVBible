@@ -5465,13 +5465,14 @@ function showScreen(name, pushHistory=true){
   if(pushHistory) history.pushState(name === 'reader' ? {screen:name, book:S.book, ch:S.ch} : {screen:name}, '', '');
 }
 
-// The gold bar on each book begun: its chapters read, or the whole book if it
-// is ticked in the Reading Journey. A book not begun keeps its plain card.
+// The gold bar on each book begun: the chapters with a ✓ in its chapter list,
+// and only those (a book ticked in the Reading Journey may have been read long
+// ago, and says nothing of this reading). A book not begun keeps its plain card.
 function updateHomeBooks(){
-  const n = {}, ticked = new Set(LS.get('kjv_books_read', []));
+  const n = {};
   readAll().forEach(k => { const bi = k.split(':')[0]; n[bi] = (n[bi] || 0) + 1; });
   document.querySelectorAll('#books-inner .book-meta').forEach(el => {
-    const bi = +el.dataset.bi, t = CH_COUNTS[bi], c = ticked.has(BOOKS[bi]) ? t : Math.min(n[bi] || 0, t);
+    const bi = +el.dataset.bi, t = CH_COUNTS[bi], c = Math.min(n[bi] || 0, t);
     el.textContent = !c ? `${t} ch.` : c === t ? `✓ ${t} ch.` : `${c} of ${t} ch.`;
     el.parentElement.querySelector('.book-bar')?.remove();
     if(c) el.insertAdjacentHTML('afterend', `<span class="book-bar" aria-hidden="true"><i style="width:${c / t * 100}%"></i></span>`);
