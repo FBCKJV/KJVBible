@@ -93,6 +93,10 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;displ
 .book-card:active{background:var(--bg3);border-color:var(--gold-d)}
 .book-name{font-family:'Crimson Pro',serif;font-size:15px;color:var(--text);line-height:1.2}
 .book-meta{font-size:10px;color:var(--text-m)}
+/* How much of a book has been read (v65.03): only on a book begun */
+.book-card{position:relative;overflow:hidden}
+.book-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--border)}
+.book-bar i{display:block;height:100%;min-width:12px;background:var(--gold)}
 
 /* CHAPTERS */
 #screen-chapters{padding:12px}
@@ -2699,7 +2703,7 @@ body.lp-reader:has(#vpop.on) #lp-tab,body.lp-reader:has(#lp-nav.on) #lp-tab{disp
         <div class="tip-row"><span class="tip-ico">✨</span><span class="tip-txt"><strong>Verse Glow</strong> — verses fade in one after another, large and full screen, and the screen stays awake: for a lobby or captioning monitor before and after the service, or a phone on the nightstand. Open it from Home → Search &amp; Study Tools, <strong>✨ Glow</strong> on a My Verses list, or ✨ in Present. <strong>📚 Verses</strong> picks a theme, a list, your Sword Drill verses, a study or a chapter. Tap the reference to read the chapter; Back returns to Glow</span></div>
         <div class="tip-row"><span class="tip-ico">🖍</span><span class="tip-txt"><strong>Name your highlight colours</strong> with ✏️ beside the colours in the verse card (or in Notes → Highlights). Then pick a colour in Notes → Highlights to see just those verses, and <strong>🔖 Save</strong> them as a My Verses list</span></div>
         <div class="tip-row"><span class="tip-ico">🎤</span><span class="tip-txt"><strong>Say it aloud in Sword Drill</strong> — in First Letters or Full Recall, tap 🎤 beside the box and say the verse at your own pace; each word fills in as you say it. A word the phone mishears is simply passed over, and 💡 still helps. Tap 🎤 again to stop</span></div>
-        <div class="tip-row"><span class="tip-ico">✓</span><span class="tip-txt"><strong>Chapters you have read</strong> show a ✓ in a book's chapter list. Read a book before the app counted? Tap <strong>✓ Mark chapters I read before</strong>, then the chapters — finish a book and it is celebrated and ticked off in your Reading Journey</span></div>
+        <div class="tip-row"><span class="tip-ico">✓</span><span class="tip-txt"><strong>Chapters you have read</strong> show a ✓ in a book's chapter list. Read a book before the app counted? Tap <strong>✓ Mark chapters I read before</strong>, then the chapters — finish a book and it is celebrated and ticked off in your Reading Journey. On Home, a <strong>gold bar</strong> under each book you have begun shows how much of it you have read</span></div>
         <div class="tip-row"><span class="tip-ico">🧭</span><span class="tip-txt"><strong>Make your own plan</strong> at the bottom of the Plans page: pick the Gospels, Psalms, Paul’s letters, a Testament — or any books — and how many chapters a day (under <strong>More chapters a day</strong>, any number, or a number of days to finish in — the New Testament in 31 days, the Bible in six months). It works like the other plans: read at your own pace, chapters count when you reach the end</span></div>
         <div class="tip-row"><span class="tip-ico">↩️</span><span class="tip-txt"><strong>Undo</strong> — removing a highlight, note, list verse, list or study shows <strong>Undo</strong> for a few seconds</span></div>
         <div class="tip-row"><span class="tip-ico">🔔</span><span class="tip-txt"><strong>A daily reading reminder</strong> — on the Plans page, tap 🔔 and choose morning, midday or evening. Each day a short note on this device names your next reading; tap it to open your plans. Turn it off the same way</span></div>
@@ -3734,13 +3738,13 @@ function buildBooks(){
   h+=`<div class="t-section${otOpen?' open':''}" id="tsec-ot">`;
   h+=`<div class="t-label t-toggle" onclick="toggleTestament('ot')" role="button" tabindex="0" aria-expanded="${otOpen}"><span>Old Testament</span><span class="t-count">39</span><span class="t-chevron">${HW_CHEV}</span></div>`;
   h+=`<div class="books-grid">`;
-  BOOKS.slice(0,39).forEach((b,i)=>h+=`<div tabindex="0" class="book-card" onclick="selectBook('${b}')"><div class="book-name">${b}</div><div class="book-meta">${CH_COUNTS[i]} ch.</div></div>`);
+  BOOKS.slice(0,39).forEach((b,i)=>h+=`<div tabindex="0" class="book-card" onclick="selectBook('${b}')"><div class="book-name">${b}</div><div class="book-meta" data-bi="${i}">${CH_COUNTS[i]} ch.</div></div>`);
   h+=`</div></div>`;
 
   h+=`<div class="t-section${ntOpen?' open':''}" id="tsec-nt">`;
   h+=`<div class="t-label t-toggle" onclick="toggleTestament('nt')" role="button" tabindex="0" aria-expanded="${ntOpen}"><span>New Testament</span><span class="t-count">27</span><span class="t-chevron">${HW_CHEV}</span></div>`;
   h+=`<div class="books-grid">`;
-  BOOKS.slice(39).forEach((b,i)=>h+=`<div tabindex="0" class="book-card" onclick="selectBook('${b}')"><div class="book-name">${b}</div><div class="book-meta">${CH_COUNTS[39+i]} ch.</div></div>`);
+  BOOKS.slice(39).forEach((b,i)=>h+=`<div tabindex="0" class="book-card" onclick="selectBook('${b}')"><div class="book-name">${b}</div><div class="book-meta" data-bi="${39+i}">${CH_COUNTS[39+i]} ch.</div></div>`);
   h+=`</div></div>`;
   // The Romans Road sits under the Testaments so Scripture comes first; the tools follow it
   h += `<div id="rr-card">
@@ -5461,8 +5465,21 @@ function showScreen(name, pushHistory=true){
   if(pushHistory) history.pushState(name === 'reader' ? {screen:name, book:S.book, ch:S.ch} : {screen:name}, '', '');
 }
 
+// The gold bar on each book begun: its chapters read, or the whole book if it
+// is ticked in the Reading Journey. A book not begun keeps its plain card.
+function updateHomeBooks(){
+  const n = {}, ticked = new Set(LS.get('kjv_books_read', []));
+  readAll().forEach(k => { const bi = k.split(':')[0]; n[bi] = (n[bi] || 0) + 1; });
+  document.querySelectorAll('#books-inner .book-meta').forEach(el => {
+    const bi = +el.dataset.bi, t = CH_COUNTS[bi], c = ticked.has(BOOKS[bi]) ? t : Math.min(n[bi] || 0, t);
+    el.textContent = !c ? `${t} ch.` : c === t ? `✓ ${t} ch.` : `${c} of ${t} ch.`;
+    el.parentElement.querySelector('.book-bar')?.remove();
+    if(c) el.insertAdjacentHTML('afterend', `<span class="book-bar" aria-hidden="true"><i style="width:${c / t * 100}%"></i></span>`);
+  });
+}
+
 function updateContinueBanner(){
-  updateHomePlans(); updateHomeNotes(); updateHomeMem(); updateHomeTry();
+  updateHomeBooks(); updateHomePlans(); updateHomeNotes(); updateHomeMem(); updateHomeTry();
   const el = document.getElementById('cont-banner');
   if(!el) return;
   const inner = contBannerInner();
