@@ -1563,6 +1563,21 @@ check('Large print: big text on this device only, two columns on a tablet held s
   } finally { await c.close(); }
 });
 
+check('Home: a gold bar on each book begun, none on the rest, full when finished or ticked', async p => {
+  const card = b => p.evaluate(b => { const m = document.querySelector(`#books-inner .book-meta[data-bi="${BOOKS.indexOf(b)}"]`), i = m.parentElement.querySelector('.book-bar i');
+    return {txt: m.textContent, bar: i ? Math.round(i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width * 100) : null}; }, b);
+  const is = async (b, txt, bar) => { const c = await card(b); assert(c.txt === txt && c.bar === bar, `${b}: ${JSON.stringify(c)}, expected ${txt} / ${bar}`); };
+  await p.evaluate(() => { LS.set('kjv_books_read', []); S.booksRead.clear(); LS.set('kjv_read_log', {}); showScreen('books'); });
+  await is('Genesis', '50 ch.', null);
+  // read, marked as read before, and the same chapter on two days counts once
+  await p.evaluate(() => { LS.set('kjv_read_log', {'2026-10-06': ['0:0', '0:1'], '2026-10-07': ['0:1'], earlier: ['0:2', '0:3', '0:4', '64:0']}); selectBook('Genesis'); });
+  await sleep(600); await p.evaluate(() => history.back()); await sleep(600);
+  await is('Genesis', '5 of 50 ch.', 10); await is('Jude', '✓ 1 ch.', 100); await is('Exodus', '40 ch.', null);
+  // ticked by hand in the Reading Journey
+  await p.evaluate(() => { toggleBookRead('Ruth'); showScreen('books'); }); await is('Ruth', '✓ 4 ch.', 100);
+  await p.evaluate(() => { toggleBookRead('Ruth'); showScreen('books'); }); await is('Ruth', '4 ch.', null);
+});
+
 check('screenshots (light and dark)', async (p, ctx, browser, base) => {
   fs.mkdirSync(SHOT_DIR, {recursive: true});
   for(const theme of ['dark', 'light']){
