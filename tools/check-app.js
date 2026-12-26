@@ -181,6 +181,46 @@ check('chapter audio: every chapter has its own stretch of the recording, in ord
   assert(!bad.length, bad.slice(0, 5).join('; '));
 }, {noPage: true});
 
+check('offline: Download Everything saves the Bible and every study tool, asks to keep them, and they open offline', async p => {
+  // Every listed file exists, and every study-tool data file is listed
+  const urls = await p.evaluate(() => offlineToolFiles());
+  const listed = new Set(urls.map(u => u.split('?')[0]));
+  for(const f of listed) assert(fs.existsSync(path.join(ROOT, f)), `offlineToolFiles lists ${f}, which is missing`);
+  for(const dir of ['dictionary', 'strongs', 'strongs/v', 'treasury'])
+    for(const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.json')))
+      assert(listed.has(`${dir}/${f}`), `${dir}/${f} is not in offlineToolFiles, so Download Everything misses it`);
+  // The button saves everything, asks the browser to keep it, and says so
+  await p.evaluate(() => { window.__persistAsked = 0;
+    navigator.storage.persisted = () => Promise.resolve(window.__persistAsked > 0);
+    navigator.storage.persist = () => { window.__persistAsked++; return Promise.resolve(true); };
+    LS.set('kjv_no_autocache', true); });
+  await p.evaluate(() => caches.delete(BIBLE_CACHE));
+  await p.evaluate(() => checkOfflineStatus()); await sleep(300);
+  assert(await p.evaluate(() => document.getElementById('offline-download-btn').textContent) === '⬇ Download Everything', 'the button should read Download Everything');
+  await p.evaluate(() => startOfflineDownload());
+  const r = await p.evaluate(async () => { const m = await offlineMissing(await caches.open(BIBLE_CACHE));
+    return {books: m.books.length, tools: m.tools.length, asked: window.__persistAsked,
+      status: document.getElementById('offline-status').textContent, kept: document.getElementById('offline-kept').textContent}; });
+  assert(!r.books && !r.tools, `still missing ${r.books} books and ${r.tools} study-tool files`);
+  assert(r.asked >= 1, 'Download Everything should ask the browser to keep the files');
+  assert(/whole Bible and every study tool/.test(r.status), 'status: ' + r.status);
+  assert(/Kept on this device/.test(r.kept), 'it should say the files are kept: ' + r.kept);
+  // With no connection, the tools open from what was saved
+  await p.context().setOffline(true);
+  const off = await p.evaluate(async () => { for(const k in _jsonLoads) delete _jsonLoads[k];
+    const out = {};
+    try{ out.dict = !!(await loadCachedJSON(`dictionary/m.json?v=${DICT_VERSION}`)); }catch(e){ out.dict = String(e); }
+    try{ out.sg = !!(await sgLoadShard('G', 11)); }catch(e){ out.sg = String(e); }
+    try{ out.tsk = !!(await loadTreasury(42)); }catch(e){ out.tsk = String(e); }
+    try{ out.book = !!(await fetchBook('Obadiah')); }catch(e){ out.book = String(e); }
+    return out; });
+  await p.context().setOffline(false);
+  assert(off.dict === true && off.sg === true && off.tsk === true && off.book === true, 'offline opening failed: ' + JSON.stringify(off));
+  // With the books saved but not the tools, the button offers the tools
+  await p.evaluate(async () => { const c = await caches.open(BIBLE_CACHE); await c.delete(`hymns.json?v=${HYMNS_VERSION}`); await checkOfflineStatus(); });
+  assert(await p.evaluate(() => document.getElementById('offline-download-btn').textContent) === '⬇ Save the Study Tools Too', 'with the books saved it should offer the study tools');
+});
+
 check('reading: a chapter read to the end keeps the streak', async (p, ctx) => {
   await p.evaluate(() => { const y = new Date(Date.now() - 864e5);
     LS.set('kjv_streak', 5); LS.set('kjv_streak_last', `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`);
