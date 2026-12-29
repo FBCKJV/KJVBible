@@ -1454,6 +1454,23 @@ body.light #home-watermark{
 #memadd-sheet{z-index:525} /* opened over Sword Drill (520) */
 #tips-sheet.on,#settings-sheet.on,#memadd-sheet.on{display:flex}
 /* Helpful hints and the welcome tour (v50): large, plain and never in the way */
+/* New Year: an invitation to a reading plan (nyMaybe) */
+#ny-sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:900;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+#ny-sheet.on{display:flex}
+#ny-inner{background:var(--bg2);border:1px solid var(--border);border-radius:18px;width:100%;max-width:440px;max-height:94vh;max-height:94dvh;overflow:hidden;display:flex;flex-direction:column;animation:su .22s ease}
+#ny-body{overflow-y:auto;min-height:0;padding:22px 20px 0}
+#ny-t{font-family:'IM Fell English',serif;font-size:27px;color:var(--gold);text-align:center;line-height:1.15}
+#ny-v{display:block;width:100%;background:none;border:0;cursor:pointer;text-align:center;font-family:'Crimson Pro',serif;font-style:italic;font-size:17.5px;line-height:1.42;color:var(--text);margin:8px 0;padding:4px}
+#ny-v span{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:12.5px;color:var(--gold-t);margin-top:3px;text-decoration:underline;text-underline-offset:3px}
+.ny-p{font-family:'Crimson Pro',serif;font-size:17px;line-height:1.42;color:var(--text);margin-bottom:12px}
+.ny-row{display:flex;gap:12px;align-items:center;padding:8px 2px;border-top:1px solid var(--border)}
+.ny-row:last-of-type{border-bottom:1px solid var(--border)}
+.ny-row i{font-style:normal;font-size:20px;width:26px;text-align:center;flex-shrink:0}
+.ny-row b{display:block;font-family:'IM Fell English',serif;font-weight:400;font-size:17px;color:var(--gold);line-height:1.2}
+.ny-row span{font-size:12.5px;color:var(--text-d)}
+.ny-k{font-family:'Crimson Pro',serif;font-size:16px;line-height:1.4;color:var(--text-d);text-align:center;margin:11px 4px 12px}
+#ny-acts{padding:10px 20px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+
 /* Make your own plan (v54) */
 #mk-sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:690;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
 #mk-sheet.on{display:flex}
@@ -2722,7 +2739,7 @@ body.lp-reader:has(#vpop.on) #lp-tab,body.lp-reader:has(#lp-nav.on) #lp-tab{disp
         <div class="tip-row"><span class="tip-ico">🗺️</span><span class="tip-txt"><strong>Search → Maps</strong> shows every Bible place on one map — tap a place to see what happened there. The classic atlas maps are below it; under each, <strong>📖 Verses, places &amp; journeys</strong> leads to the passages, journeys and places it shows. All of it works offline. In the reader, <strong>📍 Where</strong> maps the places in the chapter</span></div>
         <div class="tip-row"><span class="tip-ico">🔥</span><span class="tip-txt"><strong>The 🔥 flame</strong> in the header is your reading streak. It grows each day you read a chapter to the end — however you reached it: from a book, a plan, Search, <strong>Next</strong> or a link — and a 🛡️ shield, earned every 7 days, keeps your streak through a time away (a day or more); reading again within a day or so of your last reading also keeps it. <strong>Tap 🔥</strong> for your streak, a <strong>calendar of the days you read</strong> (tap a day to open the chapters you read) and your <strong>badges</strong>. A book read right through is ticked off in your Reading Journey</span></div>
         <div class="tip-row"><span class="tip-ico">✍️</span><span class="tip-txt"><strong>✍️ Reading Journal</strong> — at the end of every chapter, ✍️ opens a study called Reading Journal with today’s date and the chapter, ready for your thoughts. Tap the chapter in it to read it again; present, share or print it like any study</span></div>
-        <div class="tip-row"><span class="tip-ico">📅</span><span class="tip-txt"><strong>Plans tab</strong> — run Bible in a Year, NT in 30 Days and Proverbs in a Month, one or several at once, each at your own pace. A chapter checks off once you have read to the end of it; <strong>✓ Mark read</strong> is for a day read from a printed Bible. Your next reading of each plan is on Home; <strong>⋯</strong> pauses, starts over or removes a plan</span></div>
+        <div class="tip-row"><span class="tip-ico">📅</span><span class="tip-txt"><strong>Plans tab</strong> — run Bible in a Year, the <strong>Chronological Bible in a Year</strong> (the whole Bible in the order it happened, the same as the church’s printed plan), NT in 30 Days and Proverbs in a Month, one or several at once, each at your own pace. A chapter checks off once you have read to the end of it; <strong>✓ Mark read</strong> is for a day read from a printed Bible. Your next reading of each plan is on Home; <strong>⋯</strong> pauses, starts over or removes a plan</span></div>
         <div class="tip-row"><span class="tip-ico">🔖</span><span class="tip-txt"><strong>My Verses</strong> — tap a verse, then <strong>🔖 Save</strong>, and put it in a list you name: a doctrine you often explain, verses for comfort, a lesson. A verse can be in any number of lists. In <strong>Notes → My Verses</strong>, open a list to put its verses in your order (↑ ↓ or ⇅ Bible order), make a picture of one with <strong>📸 Card</strong>, memorize one with <strong>⚔️ Drill</strong>, <strong>Share</strong> it, <strong>Present</strong> it as slides or add it to a study. A doctrine page can be saved as a list with <strong>🔖 Save to My Verses</strong>. Your old bookmarks are in a list called Bookmarks</span></div>
         <div class="tip-row"><span class="tip-ico">📸</span><span class="tip-txt"><strong>A screenshot from a list</strong> — open a My Verses list and tap <strong>📸 Screenshot</strong>, then tap up to 3 verses (from any books) and <strong>Make Screenshot</strong>. When you press and hold verses in a chapter and skip some, the screenshot reads <strong>John 3:16, 36</strong> and joins the words with <strong>…</strong>. To scroll while picking verses, just drag: a verse is picked when you lift your finger from a still tap.</span></div>
         <div class="tip-row"><span class="tip-ico">📝</span><span class="tip-txt"><strong>Notes tab</strong> — everything you have marked or written: <strong>My Verses</strong> (your own named lists), <strong>Highlights</strong>, verse <strong>Notes</strong> and your <strong>Studies</strong> from the 📝 notebook (tap one to open it, or ＋ New study). The search box looks through all of them</span></div>
@@ -3007,6 +3024,23 @@ body.lp-reader:has(#vpop.on) #lp-tab,body.lp-reader:has(#lp-nav.on) #lp-tab{disp
     <div id="tour-card"></div>
     <div id="tour-dots"></div>
     <div id="tour-nav"><button id="tour-back" onclick="tourStep(-1)">‹ Back</button><button id="tour-next" onclick="tourStep(1)">Next ›</button></div>
+  </div>
+</div>
+<!-- New Year: an invitation to a reading plan (nyMaybe) -->
+<div id="ny-sheet" onclick="if(event.target===this)closePopover('ny-sheet')" role="dialog" aria-modal="true" aria-labelledby="ny-t">
+  <div id="ny-inner">
+    <div id="ny-body">
+      <div id="ny-t">Happy New Year!</div>
+      <button id="ny-v" onclick="stepAside('ny-sheet', () => jumpToRef('Lamentations 3:22'))">“It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.”<span>Lamentations 3:22–23</span></button>
+      <div class="ny-p">A new year is a perfect opportunity to begin reading your Bible every day. Choose a plan that suits you:</div>
+      <div class="ny-row"><i>📖</i><div><b>Proverbs in a Month</b><span>1 chapter a day</span></div></div>
+      <div class="ny-row"><i>✝</i><div><b>New Testament in 30 Days</b><span>8–9 chapters a day</span></div></div>
+      <div class="ny-row"><i>📅</i><div><b>Bible in a Year</b><span>3–4 chapters a day, Genesis to Revelation</span></div></div>
+      <div class="ny-row"><i>📜</i><div><b>Chronological Bible in a Year</b><span>About 3 chapters a day, in the order it happened</span></div></div>
+      <div class="ny-row"><i>🧭</i><div><b>Make your own</b><span>Your choice of books, at your own pace</span></div></div>
+      <p class="ny-k">If you miss a day, don’t be discouraged. Your plan will wait for you right where you left off.</p>
+    </div>
+    <div id="ny-acts"><button class="ask-btn" onclick="nyPlans()">See the Reading Plans</button><button class="ask-btn ghost" onclick="closePopover('ny-sheet')">Not right now</button></div>
   </div>
 </div>
 <!-- Make your own reading plan (mkOpen) -->
@@ -5456,7 +5490,7 @@ function showScreen(name, pushHistory=true){
   }
   if(name==='saved')  { renderSaved(); hintMaybe('notes'); }
   if(name==='plans')  { renderPlansScreen(); hintMaybe('plans'); }
-  if(name==='books')  hintMaybe('home', 1200);
+  if(name==='books')  { hintMaybe('home', 1200); nyMaybe(); }
   if(name==='reader') setTimeout(()=>{showParallelBar();addXRefMarkers();}, 80);
   if(name==='books')  updateContinueBanner();
   // Back to the chapter list after Next/Prev crossed into another book
@@ -5498,7 +5532,7 @@ function updateContinueBanner(){
    tagged with its element id; every close routes back through history so the
    ✕, a backdrop tap and Back all consume that entry identically. The popstate
    handler below performs the matching dismissal. */
-const POPOVER_IDS = ['lp-nav','privacy-sheet','mk-sheet','hln-sheet','tour','ask-sheet','col-sheet','tt-pop','pres-overlay','glow-overlay','xref-pop','par-panel','share-pop','streak-panel','cl-overlay','nb-panel','wm-overlay','tl-panel'];
+const POPOVER_IDS = ['ny-sheet','lp-nav','privacy-sheet','mk-sheet','hln-sheet','tour','ask-sheet','col-sheet','tt-pop','pres-overlay','glow-overlay','xref-pop','par-panel','share-pop','streak-panel','cl-overlay','nb-panel','wm-overlay','tl-panel'];
 // Order the cards were opened in: on a wide screen several can be open side
 // by side (the verse card beside the notebook), and Back closes the newest
 let LAYER_SEQ = 0;
@@ -12934,6 +12968,32 @@ function buildBIY(){
 let _biyDays = null;
 function getBIYDays(){ if(!_biyDays) _biyDays = buildBIY(); return _biyDays; }
 
+// Chronological Bible in a Year — the church's printed plan ("Bible in One Year,
+// Chronological Reading Plan"), day for day, one line per month. Every chapter
+// is read once. People follow it on paper beside the app: keep the two the same.
+// A book with no chapter number has only one.
+const CHRON_RAW = [
+  'Genesis 1-3|Genesis 4-7|Genesis 8-11|Job 1-5|Job 6-10|Job 11-15|Job 16-20|Job 21-25|Job 26-30|Job 31-34|Job 35-39|Job 40-42; Genesis 12-13|Genesis 14-17|Genesis 18-19|Genesis 20-23|Genesis 24-25|Genesis 26-27|Genesis 28-30|Genesis 31-32|Genesis 33-35|Genesis 36-37|Genesis 38-40|Genesis 41-42|Genesis 43-45|Genesis 46-48|Genesis 49-50; Exodus 1-2|Exodus 3-5|Exodus 6-8|Exodus 9-10|Exodus 11-12|Exodus 13-15',
+  'Exodus 16-18|Exodus 19-21|Exodus 22-24|Exodus 25-26|Exodus 27-28|Exodus 29-30|Exodus 31-33|Exodus 34-35|Exodus 36-38|Exodus 39-40; Leviticus 1|Leviticus 2-4|Leviticus 5-6|Leviticus 7-8|Leviticus 9-11|Leviticus 12-13|Leviticus 14-15|Leviticus 16-18|Leviticus 19-21|Leviticus 22-23|Leviticus 24-25|Leviticus 26-27|Numbers 1-2|Numbers 3-4|Numbers 5-6|Numbers 7|Numbers 8-10|Numbers 11-13|Numbers 14-15',
+  'Numbers 16-18|Numbers 19-21|Numbers 22-23|Numbers 24-26|Numbers 27-29|Numbers 30-31|Numbers 32-33|Numbers 34-36|Deuteronomy 1-2|Deuteronomy 3-4|Deuteronomy 5-7|Deuteronomy 8-10|Deuteronomy 11-12|Deuteronomy 13-15|Deuteronomy 16-18|Deuteronomy 19-21|Deuteronomy 22-24|Deuteronomy 25-27|Deuteronomy 28|Deuteronomy 29-31|Deuteronomy 32-34|Psalms 90-91; Joshua 1-3|Joshua 4-6|Joshua 7-8|Joshua 9-10|Joshua 11-13|Joshua 14-17|Joshua 18-20|Joshua 21-22|Joshua 23-24; Judges 1|Judges 2-4',
+  'Judges 5-6|Judges 7-8|Judges 9-10|Judges 11-13|Judges 14-16|Judges 17-19|Judges 20-21|Ruth 1-4|1 Samuel 1-3|1 Samuel 4-6|1 Samuel 7-9|1 Samuel 10-12|1 Samuel 13-14|1 Samuel 15-16; Psalms 23|1 Samuel 17|1 Samuel 18-19; Psalms 59|1 Samuel 20-21|Psalms 34,56; 1 Samuel 22|Psalms 52,57,142; 1 Samuel 23|Psalms 54,63; 1 Samuel 24-25|1 Samuel 26; Psalms 7,11,17,27|Psalms 31,35; 1 Samuel 27-28|1 Samuel 29-31; Psalms 120-121|Psalms 140-141; 1 Chronicles 1-3|1 Chronicles 4-6|1 Chronicles 7-9|1 Chronicles 10; 2 Samuel 1-2|2 Samuel 3-4; Psalms 6,8-10|Psalms 14,16,19,21; 2 Samuel 5|1 Chronicles 11-12; Psalms 133',
+  '2 Samuel 6; 1 Chronicles 13-15|1 Chronicles 16; Psalms 15,24,68,96|Psalms 105-106,132; 2 Samuel 7|1 Chronicles 17; Psalms 2,22,25,29|Psalms 33,36,39,89,101,110|2 Samuel 8-9; 1 Chronicles 18|Psalms 44,60,108; 2 Samuel 10|1 Chronicles 19; Psalms 20,53,65-67|2 Samuel 11-12; 1 Chronicles 20|Psalms 32,51,103; 2 Samuel 13|2 Samuel 14-15; Psalms 3-4|Psalms 12-13,28,55; 2 Samuel 16|2 Samuel 17-18|Psalms 26,40-43,58,61-62,64|2 Samuel 19-20|2 Samuel 21; Psalms 5,38,69-70|Psalms 86,109,143; 2 Samuel 22|Psalms 18; 2 Samuel 23-24|1 Chronicles 21; Psalms 30; 1 Chronicles 22|1 Chronicles 23-26; Psalms 122,124|Psalms 131,138-139,144-145|1 Chronicles 27-29|1 Kings 1; Psalms 37|Psalms 71; 1 Kings 2|Psalms 1,111-118|Psalms 119|1 Kings 3; 2 Chronicles 1; Psalms 45|Psalms 72,127; Song of Solomon 1-4|Song of Solomon 5-8; 1 Kings 4|Proverbs 1-5|Proverbs 6-9',
+  'Proverbs 10-13|Proverbs 14-17|Proverbs 18-21|Proverbs 22-24; 1 Kings 5|2 Chronicles 2; 1 Kings 6; 2 Chronicles 3|1 Kings 7; 2 Chronicles 4-5|1 Kings 8|2 Chronicles 6-7; Psalms 84,87,95|Psalms 97-100,134-136; 1 Kings 9|2 Chronicles 8; Proverbs 25-28|Proverbs 29-31; 1 Kings 10|2 Chronicles 9; 1 Kings 11|Ecclesiastes 1-4|Ecclesiastes 5-8|Ecclesiastes 9-12; Psalms 49|Psalms 50,73,88; 1 Kings 12|2 Chronicles 10-11; 1 Kings 13|1 Kings 14; 2 Chronicles 12-13|1 Kings 15; 2 Chronicles 14-16|1 Kings 16; 2 Chronicles 17; 1 Kings 17|1 Kings 18-19|1 Kings 20-21|1 Kings 22; 2 Chronicles 18|2 Chronicles 19-20; Psalms 47,82-83|2 Kings 1-3|2 Kings 4-5|2 Kings 6-7|2 Kings 8; 2 Chronicles 21; Obadiah|2 Kings 9-10|2 Kings 11; 2 Chronicles 22-23',
+  '2 Kings 12; 2 Chronicles 24; Joel 1|Joel 2-3; 2 Kings 13|2 Kings 14; 2 Chronicles 25|Jonah 1-4; 2 Kings 15|2 Chronicles 26; Amos 1-3|Amos 4-7|Amos 8-9; Isaiah 1-2|Isaiah 3-6|2 Chronicles 27; Micah 1-4|Micah 5-7; 2 Kings 16|2 Chronicles 28; Isaiah 7-8|Isaiah 9-12|Hosea 1-5|Hosea 6-11|Hosea 12-14; 2 Kings 17|Isaiah 13-17|Isaiah 18-22|Isaiah 23-27|2 Chronicles 29-30|2 Chronicles 31; Isaiah 28-29|Isaiah 30-33|Isaiah 34-35; 2 Kings 18|Isaiah 36; 2 Kings 19|Isaiah 37; 2 Chronicles 32|Psalms 46,48,75-76,80-81|2 Kings 20; Isaiah 38-40|Isaiah 41-43|Isaiah 44-46|Isaiah 47-50|Isaiah 51-54|Isaiah 55-59',
+  'Isaiah 60-63|Isaiah 64-66; Psalms 92-93|Psalms 94; 2 Kings 21; 2 Chronicles 33|Nahum 1-3; 2 Kings 22|2 Chronicles 34; Zephaniah 1-2|Zephaniah 3; Jeremiah 1-2|Jeremiah 3-5|Jeremiah 6; 2 Kings 23|2 Chronicles 35; Habakkuk 1-3|Jeremiah 7-9|Jeremiah 10-12|Jeremiah 13-15|Jeremiah 16-18|Jeremiah 19-20,26|Jeremiah 25,46-47|Jeremiah 48-49|Jeremiah 35-36,45; Daniel 1|Daniel 2-3|Jeremiah 22-24|2 Kings 24; Jeremiah 27-28|Jeremiah 29,50|Jeremiah 51|Ezekiel 1-3|Ezekiel 4-7|Ezekiel 8-11|Ezekiel 12-14|Ezekiel 15-16|Ezekiel 17-19|Ezekiel 20-21|Ezekiel 22-23|Ezekiel 24; Jeremiah 21,34',
+  'Jeremiah 37-38,30|Jeremiah 31-32|Jeremiah 33; Ezekiel 25-26|Ezekiel 27-28|Ezekiel 29-31|Ezekiel 32; 2 Kings 25|2 Chronicles 36; Jeremiah 39,52|Psalms 74,77-79|Lamentations 1-3|Lamentations 4-5; Jeremiah 40-41|Jeremiah 42-44|Ezekiel 33-35|Ezekiel 36-37|Ezekiel 38-39|Ezekiel 40-41|Ezekiel 42-44|Ezekiel 45-47|Ezekiel 48; Psalms 102,130,137|Daniel 4,7|Daniel 8,5|Daniel 6,9|Daniel 10-11|Daniel 12; Ezra 1-3|Psalms 107,126; Ezra 4; Haggai 1|Haggai 2; Zechariah 1-3|Zechariah 4-8|Ezra 5-6; Psalms 85,104|Zechariah 9-13|Zechariah 14; Esther 1-2|Esther 3-6',
+  'Esther 7-10|Ezra 7-9|Ezra 10; Nehemiah 1-2|Nehemiah 3-5|Nehemiah 6-8|Nehemiah 9-11|Nehemiah 12-13; Psalms 123|Psalms 125,128-129,146-150|Malachi 1-4|Luke 1; John 1|Matthew 1; Luke 2; Matthew 2|Matthew 3; Luke 3; Matthew 4|John 2-4|Luke 4; Mark 1|Luke 5; Mark 2|John 5; Matthew 12|Mark 3; Luke 6|Matthew 5-7|Matthew 8; Luke 7|Matthew 11,13|Mark 4; Luke 8|Mark 5; Matthew 9|Matthew 10; Mark 6|Matthew 14; Luke 9|John 6; Matthew 15|Mark 7; Matthew 16; Mark 8|Matthew 17; Mark 9; Matthew 18|John 7-8|John 9; Luke 10|John 10; Luke 11|Luke 12-13',
+  'Luke 14-16|John 11; Luke 17|Luke 18; Matthew 19|Mark 10; Matthew 20|Luke 19; Matthew 21|Mark 11; John 12|Matthew 22; Mark 12|Luke 20; Matthew 23; Luke 21|Mark 13; Matthew 24|Matthew 25-26|Mark 14|Luke 22; John 13|John 14-17|John 18; Matthew 27|Mark 15; Luke 23|John 19; Matthew 28; Mark 16|Luke 24; John 20-21|Acts 1-3|Acts 4-6|Acts 7-8|Acts 9-10|Acts 11-13|Acts 14; James 1-3|James 4-5; Acts 15; Galatians 1|Galatians 2-5|Galatians 6; Acts 16-17|1 Thessalonians 1-5; 2 Thessalonians 1|2 Thessalonians 2-3; Acts 18-19|1 Corinthians 1-5|1 Corinthians 6-9',
+  '1 Corinthians 10-13|1 Corinthians 14-15|1 Corinthians 16; 2 Corinthians 1-4|2 Corinthians 5-9|2 Corinthians 10-13|Romans 1-3|Romans 4-7|Romans 8-10|Romans 11-14|Romans 15-16; Acts 20|Acts 21-22|Acts 23-25|Acts 26-28|Colossians 1-4; Philemon|Ephesians 1-4|Ephesians 5-6; Philippians 1-2|Philippians 3-4; 1 Timothy 1-3|1 Timothy 4-6; Titus 1-3|1 Peter 1-4|1 Peter 5; Hebrews 1-5|Hebrews 6-9|Hebrews 10-12|Hebrews 13; 2 Timothy 1-4|2 Peter 1-3; Jude|1 John 1-5|2 John; 3 John; Revelation 1-2|Revelation 3-6|Revelation 7-10|Revelation 11-14|Revelation 15-18|Revelation 19-22',
+];
+let _chronDays = null;
+function getChronDays(){
+  return _chronDays || (_chronDays = CHRON_RAW.join('|').split('|').map(day => day.split('; ').flatMap(part => {
+    const m = part.match(/^(.+?)(?: ([\d,-]+))?$/), bi = BOOKS.indexOf(m[1]);
+    return (m[2] || '1').split(',').flatMap(r => { const [a, b = a] = r.split('-').map(Number), o = []; for(let c = a; c <= b; c++) o.push([bi, c - 1]); return o; });
+  })));
+}
+
 // Proverbs — day i = Proverbs chapter i (0-indexed)
 // Proverbs is BOOKS index 19
 
@@ -12941,6 +13001,7 @@ const PLAN_DEFS = {
   prov:{ id:'prov', name:'Proverbs in a Month', desc:'31 days · 1 chapter per day', icon:'📖', days:31 },
   nt30:{ id:'nt30', name:'New Testament in 30 Days', desc:'30 days · 8–9 chapters per day', icon:'✝', days:30 },
   biy: { id:'biy',  name:'Bible in a Year', desc:'365 days · 3–4 chapters per day', icon:'📅', days:365 },
+  chron:{ id:'chron', name:'Chronological Bible in a Year', desc:'365 days · about 3 chapters per day, in the order it happened', icon:'📜', days:365 },
 };
 
 // Returns [{bi, ci}] array for a given plan day (0-indexed)
@@ -12948,6 +13009,7 @@ function getPlanDayReadings(planId, dayIdx){
   if(planId === 'prov') return [[19, dayIdx]];
   if(planId === 'nt30') return NT30_DAYS[dayIdx] || [];
   if(planId === 'biy')  return getBIYDays()[dayIdx] || [];
+  if(planId === 'chron') return getChronDays()[dayIdx] || [];
   const def = PLAN_DEFS[planId];
   if(def && def.custom) return customPlanDays(def)[dayIdx] || [];
   return [];
@@ -13048,16 +13110,15 @@ function mkCreate(){
 
 // Human-readable label for a day's reading
 function planDayLabel(planId, dayIdx){
-  const readings = getPlanDayReadings(planId, dayIdx);
-  const groups = {};
-  readings.forEach(([bi,ci]) => {
-    if(!groups[bi]) groups[bi] = [];
-    groups[bi].push(ci+1);
+  // In reading order, each stretch of chapters on its own: Psalms 15, 24, 68; 2 Samuel 7
+  const books = [];
+  getPlanDayReadings(planId, dayIdx).forEach(([bi, ci]) => {
+    let b = books[books.length - 1];
+    if(!b || b.bi !== bi) books.push(b = {bi, runs: []});
+    const r = b.runs[b.runs.length - 1];
+    if(r && r[1] === ci) r[1] = ci + 1; else b.runs.push([ci + 1, ci + 1]);
   });
-  return Object.entries(groups).map(([bi,chs]) => {
-    const b = BOOKS[parseInt(bi)];
-    return refShow(chs.length === 1 ? `${b} ${chs[0]}` : `${b} ${chs[0]}–${chs[chs.length-1]}`);
-  }).join(', ');
+  return books.map(b => refShow(`${BOOKS[b.bi]} ${b.runs.map(([x, y]) => x === y ? x : `${x}–${y}`).join(', ')}`)).join(planId === 'chron' ? '; ' : ', ');
 }
 
 /* ── Plan state ──
@@ -13194,6 +13255,31 @@ function plansAfterChange(){
   updateHomePlans();
   if(S.screen === 'reader') planEndBar();
 }
+/* ── New Year ──
+   Once a year, the first time Home is open from January 1 to 7, an invitation
+   to begin a reading plan. Not for someone already on one, nor on a first
+   visit (the welcome comes first), nor over anything else on the screen: it
+   waits for the next time Home is opened. kjv_ny_seen is the year last shown. */
+function nyDue(){
+  const d = new Date();
+  return d.getMonth() === 0 && d.getDate() <= 7 && LS.get('kjv_ny_seen', 0) !== d.getFullYear() && !S._newHere && !plansActive().length;
+}
+function nyMaybe(delay = 1800){
+  clearTimeout(S._nyTimer);
+  if(!nyDue()) return;
+  S._nyTimer = setTimeout(() => {
+    const open = [...POPOVER_IDS, 'vpop', 'mem-overlay', 'scr-overlay', 'map-overlay'].some(id => document.getElementById(id)?.classList.contains('on'));
+    if(!nyDue() || S.screen !== 'books' || S._linkHold || open || hintBlocked()) return;
+    // a hint caught under it has not really been seen
+    if(S._hintOpen){ LS.set('kjv_hints_seen', (LS.get('kjv_hints_seen', []) || []).filter(k => k !== S._hintOpen)); hintClose(); }
+    clearTimeout(S._hintTimer);
+    LS.set('kjv_ny_seen', new Date().getFullYear()); fbSyncSoon();
+    openPopover('ny-sheet');
+  }, delay);
+}
+// Back from the Plans page returns to it, unless a plan was begun there
+function nyPlans(){ stepAside('ny-sheet', () => showScreen('plans'), () => { if(plansActive().length) closePopover('ny-sheet'); }); }
+
 /* ── 🔔 The daily reading reminder (v53) ──
    Only for those who ask for it. Choosing a time tags this device's push
    subscription with OneSignal (plan_nudge = morning | midday | evening, and
@@ -15108,7 +15194,7 @@ function hintBlocked(){
   if(S._newHere && !S._welcomed) return true;
   // What's New is still to come for this update: wait for it
   const wnDue = localStorage.getItem('kjv_rc') && localStorage.getItem('kjv_whatsnew') !== WHATS_NEW_VERSION;
-  return wnDue || vis('onboard-modal') || vis('whatsnew-modal') || vis('tour') || vis('ask-sheet') || vis('col-sheet') || vis('settings-sheet') || vis('tips-sheet') || vis('tt-pop');
+  return wnDue || vis('onboard-modal') || vis('whatsnew-modal') || vis('tour') || vis('ny-sheet') || vis('ask-sheet') || vis('col-sheet') || vis('settings-sheet') || vis('tips-sheet') || vis('tt-pop');
 }
 // Ask for a hint; it shows only if it is new, hints are on and nothing else is up
 function hintMaybe(k, delay = 700){
@@ -17411,7 +17497,7 @@ function dismissWhatsNew(){
   const modal = document.getElementById('whatsnew-modal');
   if(modal) modal.style.display = 'none';
   if(history.state && history.state.modal==='whatsnew'){ S._popSkip = true; history.back(); }
-  if(S.screen === 'books') hintMaybe('home', 900);
+  if(S.screen === 'books'){ hintMaybe('home', 900); nyMaybe(900); }
 }
 
 function obChooseNew(){
@@ -17672,7 +17758,7 @@ const SYNC_KEYS = [
   'kjv_bm','kjv_hl','kjv_notes','kjv_fs','kjv_theme','kjv_last',
   'kjv_streak','kjv_streak_best','kjv_streak_last','kjv_streak_tokens',
   'kjv_streak_ts','kjv_streak_ms','kjv_mem_mastery','kjv_active_plan',
-  'kjv_books_read','kjv_pres','kjv_glow','kjv_spos','kjv_cpos','kjv_history','kjv_ls','kjv_margin','kjv_ff','kjv_audio_adv','kjv_mem_custom','kjv_studies','kjv_hints_seen','kjv_hints_off','kjv_hl_names','kjv_recent'
+  'kjv_books_read','kjv_pres','kjv_glow','kjv_spos','kjv_cpos','kjv_history','kjv_ls','kjv_margin','kjv_ff','kjv_audio_adv','kjv_mem_custom','kjv_studies','kjv_hints_seen','kjv_hints_off','kjv_hl_names','kjv_recent','kjv_ny_seen'
 ];
 
 let _db = null;
