@@ -789,6 +789,67 @@ check('plans: make a plan at any pace (chapters a day or days to finish)', async
   assert(r.d === 31 && r.n === 31 && r.total === 260 && r.most === 9 && r.least === 8 && r.first === 9, `plan days ${JSON.stringify(r)}`);
 });
 
+check('plans: the Chronological Bible in a Year reads every chapter once, as the church\'s printed plan has it', async p => {
+  const r = await p.evaluate(() => {
+    const ks = getChronDays().flat(), l = d => planDayLabel('chron', d - 1);
+    startPlan('chron');
+    return {days: getChronDays().length, n: ks.length, once: new Set(ks.map(k => k.join(':'))).size, bad: ks.filter(([b, c]) => !(c >= 0 && c < CH_COUNTS[b])).length,
+      labels: [l(1), l(12), l(73), l(122), l(179), l(244), l(365)], card: document.querySelector('.pl-active').textContent, biy: planDayLabel('biy', 0), nt: planDayLabel('nt30', 2)};
+  });
+  assert(r.days === 365 && r.n === 1189 && r.once === 1189 && !r.bad, `days and chapters ${JSON.stringify(r)}`);
+  const want = ['Genesis 1–3', 'Job 40–42; Genesis 12–13', 'Deuteronomy 13–15', '1 Chronicles 16; Psalms 15, 24, 68, 96', '2 Kings 8; 2 Chronicles 21; Obadiah 1', 'Jeremiah 37–38, 30', 'Revelation 19–22'];
+  assert(JSON.stringify(r.labels) === JSON.stringify(want), `labels ${r.labels.join(' | ')}`);
+  assert(/Chronological Bible in a Year/.test(r.card) && /Day 1 — Genesis 1–3/.test(r.card), `card ${r.card}`);
+  assert(r.biy === 'Genesis 1–4' && r.nt === 'Matthew 20–28, Mark 1', `other plans ${r.biy} | ${r.nt}`);
+});
+
+check('New Year: the invitation comes once from January 1 to 7, leads to the plans and the verse, and Back returns', async (p, ctx, browser, base) => {
+  const on = q => q.evaluate(() => document.getElementById('ny-sheet').classList.contains('on'));
+  // the app opened on a day, with this much already kept on the phone
+  const openOn = async (day, kept = {}) => {
+    const c = await browser.newContext({viewport: {width: 390, height: 844}}), q = await c.newPage();
+    q._errors = []; q.on('pageerror', e => q._errors.push(e.message));
+    await q.clock.setFixedTime(new Date(day));
+    await q.addInitScript(kv => {
+      if(sessionStorage.getItem('__set')) return; sessionStorage.setItem('__set', '1');
+      Object.entries(kv).forEach(([k, v]) => v !== null && localStorage.setItem(k, v));
+    }, {kjv_rc: 'TEST01', kjv_whatsnew: WN, kjv_hints_off: 'true', ...kept});
+    await q.goto(base + '/index.html'); await sleep(3200);
+    return q;
+  };
+  const plan = JSON.stringify({list: [{id: 'p1', plan: 'biy', start: '2026-12-01', st: 'active', days: {}, chs: {}, fin: null}]});
+  const [a, ...others] = await Promise.all([
+    openOn('2027-01-01T08:00:00'), openOn('2027-01-07T20:00:00'), openOn('2026-12-31T23:00:00'), openOn('2027-01-08T08:00:00'),
+    openOn('2027-01-02T08:00:00', {kjv_plans: plan}), openOn('2027-01-02T08:00:00', {kjv_rc: null}), openOn('2027-01-02T08:00:00', {kjv_whatsnew: 'v1'}),
+  ]);
+  assert(await on(a), 'not shown on January 1');
+  const seen = await Promise.all(others.map(on));
+  assert(JSON.stringify(seen) === '[true,false,false,false,false,false]', `Jan 7, Dec 31, Jan 8, on a plan, first visit, under What's New: ${seen}`);
+  const wnq = others[5]; await wnq.evaluate(() => dismissWhatsNew()); await sleep(1500);
+  assert(await on(wnq), 'did not follow What\'s New once it was closed');
+  assert(await a.evaluate(() => document.querySelector('#ny-acts .ghost').getBoundingClientRect().bottom <= innerHeight), 'Not right now is off the screen');
+  // the verse, as the Bible text has it → its chapter → Back
+  assert(await a.evaluate(async () => { const v = (await fetchBook('Lamentations')).chapters[2].verses; return document.getElementById('ny-v').textContent.includes(`“${v[21].text} ${v[22].text}”`); }), 'the verse differs from Lamentations 3:22–23');
+  await a.click('#ny-v'); await sleep(1200);
+  assert(await a.evaluate(() => S.screen === 'reader' && S.book === 'Lamentations' && S.ch === 2) && !(await on(a)), 'the verse did not open');
+  await a.evaluate(() => history.back()); await sleep(1000); assert(await on(a), 'Back from the verse lost it');
+  // the plans → Back; then Not right now, and it stays away until next year
+  await a.click('#ny-acts .ask-btn'); await sleep(600);
+  assert(await a.evaluate(() => S.screen === 'plans') && !(await on(a)), 'the plans did not open');
+  await a.evaluate(() => history.back()); await sleep(1000); assert(await on(a), 'Back from the plans lost it');
+  await a.click('#ny-acts .ghost'); await sleep(600);
+  assert(!(await on(a)) && await a.evaluate(() => S.screen === 'books'), 'Not right now did not close it');
+  await a.reload(); await sleep(3200); assert(!(await on(a)), 'shown twice in one year');
+  await a.clock.setFixedTime(new Date('2028-01-03T08:00:00')); await a.reload(); await sleep(3200); assert(await on(a), 'not shown the next year');
+  // a plan begun from it: Back goes Home, not to the invitation
+  await a.click('#ny-acts .ask-btn'); await sleep(600);
+  await a.evaluate(() => startPlan('chron')); await sleep(1200);
+  for(let i = 0; i < 6 && await a.evaluate(() => S.screen !== 'books'); i++){ await a.evaluate(() => history.back()); await sleep(800); }
+  assert(await a.evaluate(() => S.screen === 'books') && !(await on(a)), 'came back after a plan was begun');
+  const errs = [a, ...others].flatMap(q => q._errors); assert(!errs.length, 'page errors: ' + errs.join(' / '));
+  await Promise.all([a, ...others].map(q => q.context().close()));
+});
+
 check('listening: a chapter heard through counts in plans, books and the calendar', async p => {
   const r = await p.evaluate(() => {
     mkOpen(); mkBook(48); mkCreate();
@@ -1610,6 +1671,7 @@ async function openApp(ctx, base, {rc = 'TEST01', hints = false, clock = false} 
     sessionStorage.setItem('__set', '1');
     localStorage.setItem('kjv_rc', rc);
     localStorage.setItem('kjv_whatsnew', wn);
+    localStorage.setItem('kjv_ny_seen', String(new Date().getFullYear())); // so the checks run the same in January
     if(!hints) localStorage.setItem('kjv_hints_off', 'true');
     else localStorage.setItem('kjv_hints_seen', JSON.stringify(['home', 'reader', 'verse', 'search', 'notes', 'plans']));
   }, [rc, hints, WN]);
@@ -1626,6 +1688,13 @@ async function openApp(ctx, base, {rc = 'TEST01', hints = false, clock = false} 
   if(process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
   else if(fs.existsSync('/opt/pw-browsers/chromium')) launch.executablePath = '/opt/pw-browsers/chromium';
   const browser = await chromium.launch(launch);
+  // Never the live project: every page a check opens is kept from Firebase and OneSignal
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async o => {
+    const c = await newContext(o);
+    await c.route(u => /(^|\.)(onesignal\.com|firebaseio\.com|firestore\.googleapis\.com)$/.test(u.hostname) || /\/firebasejs\//.test(u.pathname), r => r.abort());
+    return c;
+  };
   const todo = CHECKS.filter(c => (c.opts.only === undefined || c.opts.only) && (!ONLY.length || ONLY.some(o => c.name.toLowerCase().includes(o.toLowerCase()))));
   let failed = 0;
   for(const c of todo){
