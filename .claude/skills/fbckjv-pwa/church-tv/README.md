@@ -24,6 +24,7 @@ Welcome with the logo and what's next, the Verse of the Day (same pick as the Bi
 - **Photos and videos:** a shared Google Drive folder that only a few trusted people can add to. The TV keeps its own copies so it plays without internet.
 
 ## Privacy
+- **Chris's rule (Dec 30, 2026): pull only from the announcements and the calendar page, never from member profiles.** The finished screen is for the church's own TV only. Don't publish it or its data on a public page.
 - **Never show prayer requests or the Weekly Prayer List.** Chris agreed on Dec 30, 2026: "just events and birthdays and stuff". They were shared with an invite-only group, and the TV is public.
 - Leave out event notes. Show a message only if a leader marks it "Show on the church TV".
 - The TV gets its own **display-only login**. `firestore.rules` must let it read `events`, `lists/celebrations` and marked messages and nothing else. (Proposed; Chris has not started this yet.) Never sign it in as a member, since members can read every prayer request.
