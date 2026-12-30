@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Church TV preview</title>
+<style>
+/*FONTS*/
+:root{--night:#0E2238;--night2:#17324E;--sky:#53A9F1;--cream:#F7F1E3;--ink:#1D2A36;--gold:#F0C36B;--soft:#B9CCDD}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#070d14;color:#fff;font-family:Inter,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+#fit{flex:1;position:relative;overflow:hidden;min-height:0}
+#tv{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--night)}
+.s{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;overflow:hidden}
+.s.on{opacity:1}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s.on .pic.move{animation:drift var(--t) linear both}
+@keyframes drift{from{transform:scale(1.015)}to{transform:scale(1.075)}}
+.shade{position:absolute;inset:0}
+.fell{font-family:"IM Fell English",serif;font-weight:400}
+/* verse cards */
+.verse{position:absolute;display:flex;flex-direction:column;justify-content:center;font-family:"Crimson Pro",serif;text-wrap:pretty}
+.verse p{line-height:1.2;font-weight:500}
+.verse cite{font:600 50px/1.2 "Crimson Pro",serif;font-variant-numeric:lining-nums;margin-top:34px;color:var(--gold)}
+.verse b{font:600 30px/1 Inter;color:var(--gold);margin-bottom:34px}
+.dark p{color:#fff;text-shadow:0 2px 26px rgba(4,12,22,.65)}.dark cite,.dark b{text-shadow:0 1px 16px rgba(4,12,22,.8)}
+.light p{color:var(--ink)}.light cite{color:#8A2F16}
+/* welcome */
+.welcome{background:var(--night)}
+.welcome img{position:absolute;left:150px;top:260px;width:560px}
+.welcome div{position:absolute;left:830px;right:110px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.welcome h1{font-size:150px;line-height:1.02}.welcome h2{font-size:64px;color:var(--soft);margin-top:26px}
+.welcome p{font-size:38px;line-height:1.45;margin-top:64px;color:#fff}.welcome p span{display:block;color:var(--sky);font-weight:600}
+/* coming up */
+.board{background:var(--night)}
+.board .side{position:absolute;right:0;top:0;width:600px;height:100%;overflow:hidden}
+.board h1{position:absolute;left:110px;top:84px;font-size:92px;line-height:1}
+.list{position:absolute;left:110px;top:232px;width:1130px}
+.ev{display:grid;grid-template-columns:150px 1fr;gap:38px;align-items:center;height:146px}
+.ev+.ev{border-top:2px solid var(--night2)}
+.day{text-align:center}.day i{display:block;font:600 32px/1 Inter;color:var(--sky)}.day u{display:block;text-decoration:none;font:600 72px/1.05 "Crimson Pro",serif}
+.ev h3{font:600 52px/1.12 "Crimson Pro",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev p{font:500 36px/1.3 Inter;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.today{background:var(--sky);color:#06182A;margin:0 -28px;padding:0 28px;border-radius:18px;border:0!important}.ev.today i,.ev.today p{color:#06182A}.ev.today+.ev{border:0}
+/* message */
+.note{background:var(--cream);color:var(--ink)}
+.note div{position:absolute;left:190px;right:300px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.note h1{font-size:112px;line-height:1.05;color:#1C4F80}.note p{font:400 58px/1.34 "Crimson Pro",serif;margin-top:44px}.note span{font:500 32px/1.3 Inter;margin-top:54px;color:#4C5B68}
+/* pictures and videos */
+.media{background:#0a1118}.media .blur{filter:blur(50px) brightness(.5);transform:scale(1.15)}
+.media .whole{position:absolute;inset:0;margin:auto;height:100%;max-width:100%;object-fit:contain}
+.cap{position:absolute;left:0;bottom:0;right:0;padding:150px 420px 58px 90px;font:500 50px/1.2 "Crimson Pro",serif;background:linear-gradient(transparent,rgba(4,10,18,.72))}
+/* before a service */
+.count{text-align:left}.count .in{position:absolute;right:110px;top:0;bottom:0;width:900px;display:flex;flex-direction:column;justify-content:center}
+.count h1{font-size:88px;line-height:1.08}.count time{font:600 260px/1.05 "Crimson Pro",serif;font-variant-numeric:tabular-nums;color:var(--gold);letter-spacing:-.02em}.count p{font-size:36px;line-height:1.5;color:#fff}
+#clock{position:absolute;right:70px;bottom:46px;z-index:5;font:600 40px/1 Inter;font-variant-numeric:tabular-nums;color:#fff;background:rgba(8,20,34,.72);padding:16px 24px;border-radius:14px}
+/* preview controls, not part of the TV */
+#ctl{display:flex;gap:8px;padding:10px 12px;background:#111b27;flex-wrap:wrap;justify-content:center;align-items:center}
+#ctl button{font:500 16px/1 Inter;color:#fff;background:#25384c;border:0;border-radius:10px;min-height:46px;padding:0 16px;cursor:pointer}
+#ctl button[aria-pressed=true]{background:var(--sky);color:#06182A}
+#ctl button:focus-visible{outline:3px solid var(--gold)}
+#ctl small{flex-basis:100%;text-align:center;font-size:14px;line-height:1.4;color:var(--soft)}
+:fullscreen #ctl,body.full #ctl{display:none}body.full{cursor:none}
+</style></head><body>
+<div id="fit"><div id="tv"><div id="clock"></div></div></div>
+<div id="ctl"><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button><button id="svc" aria-pressed="false">Before a service</button><button id="full">Full screen</button><small>Preview: the events, times, message, pictures and videos are samples. The verses are real.</small></div>
+<script>
+'use strict';
+const A=/*ASSETS*/;const VOD=/*VOD*/;const VERSES=/*VERSES*/;
+/* Sample data, in the same shape the Prayer app keeps its calendar and messages */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());};
+const nextDay=w=>plus(today(),(w-today().getDay()+7)%7);
+const EVENTS=[
+ {title:'Sunday School',date:ymd(nextDay(0)),time:'10:00',location:'Classrooms',repeat:'weekly'},
+ {title:'Morning Worship',date:ymd(nextDay(0)),time:'11:00',location:'Sanctuary',repeat:'weekly'},
+ {title:'Evening Service',date:ymd(nextDay(0)),time:'18:00',location:'Sanctuary',repeat:'weekly'},
+ {title:'Prayer Meeting and Bible Study',date:ymd(nextDay(3)),time:'19:00',location:'Fellowship hall',repeat:'weekly'},
+ {title:'Men’s Prayer Breakfast',date:ymd(nextDay(6)),time:'08:00',location:'Fellowship hall'},
+ {title:'Fellowship Meal',date:ymd(plus(nextDay(0),7)),time:'12:30',location:'Fellowship hall'}];
+const MESSAGE={title:'Fellowship meal',body:'Bring a dish to share and stay after the morning service. If you are visiting with us, just come and eat. We would love to know you.',by:'Sample church message'};
+
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e;};
+const at=e=>{const[y,m,d]=e.date.split('-').map(Number),[h,n]=(e.time||'0:0').split(':').map(Number);return new Date(y,m-1,d,h,n);};
+const clock=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+function upcoming(){const now=new Date(),out=[];for(const e of EVENTS){for(let i=0;i<(e.repeat==='weekly'?3:1);i++){const w=at(e);w.setDate(w.getDate()+7*i);if(w>now-0)out.push({...e,when:w});}}return out.sort((a,b)=>a.when-b.when);}
+const sameDay=(a,b)=>ymd(a)===ymd(b);
+const dayName=d=>sameDay(d,new Date())?'Today':sameDay(d,plus(new Date(),1))?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'long'});
+
+/* ── Slides ── */
+function slide(cls,secs){const s=el('section','s '+(cls||''));s.secs=secs;s.style.setProperty('--t',(secs+3)+'s');return s;}
+const img=(k,c)=>{const i=el('img',c||'pic');i.src=A[k];i.alt='';return i;};
+function shrink(p,box,max,min){let z=max;p.style.fontSize=z+'px';while(box.scrollHeight>box.clientHeight+1&&z>min){z-=2;p.style.fontSize=z+'px';}}
+const SIDES={left:['left:110px;top:90px;bottom:110px;width:860px','linear-gradient(90deg,rgba(6,16,28,.86) 0,rgba(6,16,28,.66) 42%,rgba(6,16,28,0) 72%)'],
+ right:['right:110px;top:90px;bottom:130px;width:860px','linear-gradient(270deg,rgba(6,16,28,.88) 0,rgba(6,16,28,.7) 42%,rgba(6,16,28,0) 74%)'],
+ bottom:['left:110px;right:330px;bottom:70px;height:470px','linear-gradient(0deg,rgba(4,26,34,.93) 0,rgba(4,26,34,.8) 38%,rgba(4,26,34,0) 66%)'],
+ sky:['left:110px;top:70px;height:600px;width:730px','linear-gradient(115deg,rgba(12,30,80,.72) 0,rgba(12,30,80,.42) 45%,rgba(12,30,80,0) 70%)'],
+ gap:['left:575px;top:80px;width:710px;height:420px','none']};
+function verse(v){const s=slide(v.side==='gap'?'light':'dark',Math.min(24,10+Math.round(v.t.length/22)));const[pos,g]=SIDES[v.side];const sh=el('div','shade');sh.style.background=g;
+ const b=el('div','verse');b.style.cssText=pos;if(v.side==='gap')b.style.textAlign='center';if(v.top)b.append(el('b','',v.top));const p=el('p','',v.t);b.append(p,el('cite','',v.r));s.append(img(v.pic,'pic move'),sh,b);s.fit=()=>shrink(p,b,v.side==='gap'?66:84,38);return s;}
+const vod=()=>{const d=new Date(),n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),v=VOD[(n-1)%VOD.length];return verse({r:v[0],t:v[1],pic:'morning',side:'right',top:'Verse of the Day'});};
+function welcome(){const s=slide('welcome',10),d=el('div');d.append(el('h1','fell','Welcome'),el('h2','fell','Faith Baptist Church'));const n=upcoming()[0];if(n){const p=el('p');p.append(el('span','','Next at church'),n.title+', '+dayName(n.when)+' at '+clock(n.when));d.append(p);}s.append(img('logo','x'),d);return s;}
+function board(){const s=slide('board',18),l=el('div','list'),side=el('div','side');side.append(img('mist','pic move'));
+ for(const e of upcoming().slice(0,5)){const r=el('div','ev'+(sameDay(e.when,new Date())?' today':'')),d=el('div','day'),x=el('div');d.append(el('i','',sameDay(e.when,new Date())?'Today':e.when.toLocaleDateString('en-US',{weekday:'short'})),el('u','',e.when.getDate()));x.append(el('h3','',e.title),el('p','',clock(e.when)+(e.location?', '+e.location:'')));r.append(d,x);l.append(r);}
+ s.append(side,el('h1','fell','Coming up'),l);return s;}
+function note(){const s=slide('note',16),d=el('div');d.append(el('h1','fell',MESSAGE.title),el('p','',MESSAGE.body),el('span','',MESSAGE.by));s.append(d);return s;}
+function photo(k,cap,tall){const s=slide('media',9);if(tall)s.append(img(k,'pic blur'),img(k,'whole'));else s.append(img(k,'pic move'));if(cap)s.append(el('div','cap',cap));return s;}
+function video(k,cap){const s=slide('media',60),v=el('video','pic');v.src=A[k];v.muted=true;v.playsInline=true;v.preload='auto';v.onended=v.onerror=()=>{if(s===cur&&!paused)go(1);};s.video=v;s.append(v);if(cap)s.append(el('div','cap',cap));return s;}
+const nextService=()=>upcoming().find(e=>e.repeat)||upcoming()[0];
+let svcAt=0;
+function counting(){const e=nextService(),s=slide('count',3600),d=el('div','in'),t=el('time'),sh=el('div','shade');sh.style.background=SIDES.right[1];
+ d.append(el('h1','fell',e.title+' begins in'),t,el('p','','Come in and find a seat. Please silence your phone.'));s.append(img('calm','pic move'),sh,d);
+ s.tick=()=>{const n=Math.max(0,Math.round((svcAt-Date.now())/1000));t.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};s.tick();return s;}
+/* Each entry builds its slide fresh, so dates and times are always current */
+const NORMAL=[welcome,vod,board,()=>photo('room','A picture from the shared folder'),()=>verse(VERSES[0]),()=>video('paint','A short video from the shared folder'),()=>verse(VERSES[1]),note,()=>verse(VERSES[2]),()=>photo('meadow','Tall phone pictures fit too',true),()=>verse(VERSES[3]),()=>video('walk'),()=>verse(VERSES[4])];
+let list=NORMAL,i=-1,cur=null,timer=0,paused=false;
+const tv=document.getElementById('tv');
+function go(step){clearTimeout(timer);i=(i+step+list.length)%list.length;show(list[i]());}
+function show(s){const old=cur;cur=s;tv.append(s);if(s.fit)s.fit();void s.offsetWidth;s.classList.add('on');if(s.video)s.video.play().catch(()=>{});
+ if(old){if(old.video)old.video.pause();setTimeout(()=>old.remove(),1500);}for(const x of tv.querySelectorAll('.s'))if(x!==s&&x!==old)x.remove();arm();}
+function arm(){clearTimeout(timer);if(!paused&&cur.secs<3600)timer=setTimeout(()=>go(1),cur.secs*1000);}
+function setPaused(p){paused=p;$('play').textContent=p?'Play':'Pause';if(cur.video)p?cur.video.pause():cur.video.play().catch(()=>{});arm();}
+const $=id=>document.getElementById(id);
+function service(on){$('svc').setAttribute('aria-pressed',on);svcAt=Date.now()+12.5*60000;list=on?[counting]:NORMAL;i=-1;go(1);}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('play').onclick=()=>setPaused(!paused);$('svc').onclick=()=>service(list===NORMAL);
+const full=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>d.body.classList.toggle('full'));else d.body.classList.toggle('full');};
+$('full').onclick=full;$('fit').onclick=()=>{if(document.body.classList.contains('full'))document.body.classList.remove('full');};
+document.onfullscreenchange=()=>document.body.classList.toggle('full',!!document.fullscreenElement);
+/* The TV remote's arrows and OK button */
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if((e.key==='Enter'||e.key===' ')&&e.target.tagName!=='BUTTON'){setPaused(!paused);e.preventDefault();}else if(e.key==='f')full();});
+function size(){const f=$('fit'),k=Math.min(f.clientWidth/1920,f.clientHeight/1080);tv.style.transform='scale('+k+') translate(-50%,-50%)';}
+new ResizeObserver(size).observe($('fit'));
+const tick=()=>{$('clock').textContent=clock(new Date());if(cur&&cur.tick)cur.tick();};setInterval(tick,1000);tick();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{size();go(1);});
+</script></body></html>
