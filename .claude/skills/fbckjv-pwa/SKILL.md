@@ -1,6 +1,6 @@
 ---
 name: fbckjv-pwa
-description: Conventions shared by Chris's FBCKJV ministry PWAs (KJV Bible, Hymns, Prayer Chain, Soul Winner, Jag's House of Wews studies). Use when creating, changing, or debugging any of these apps, their service workers, offline behavior, audio, or Firebase sync, or when starting a new ministry app.
+description: Conventions shared by Chris's FBCKJV ministry PWAs (KJV Bible, Hymns, Prayer Chain, Soul Winner, Jag's House of Wews studies) and the church TV welcome screen. Use when creating, changing, or debugging any of these apps, their service workers, offline behavior, audio, or Firebase sync, or when starting a new ministry app.
 ---
 
 # FBCKJV ministry PWA conventions
@@ -39,6 +39,9 @@ description: Conventions shared by Chris's FBCKJV ministry PWAs (KJV Bible, Hymn
 
 ## Apps that ship a copy for other churches
 Prayer and Soul Winner keep a church-neutral `generic/` folder and zip, built by `tools/make_generic.py`. After any change, rebuild them and commit. Our Firebase config, names, logo, address and domain must never end up in `generic/`.
+
+## The church TV
+A welcome screen for the church's Google TV: events, KJV verse cards, photos and short videos. Read `church-tv/README.md` before working on it. It has the approved look, the data plan and the privacy rules.
 
 ## Before pushing
 1. Run the repo's check script if it has one (`node tools/check-app.js` in KJVBible).
