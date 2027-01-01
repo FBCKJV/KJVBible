@@ -1053,6 +1053,8 @@ sup.vsuper{font-size:11.5px;color:var(--gold-t);font-weight:700;margin-right:2px
 
 /* Card theme picker */
 #scr-overlay.plain-only .ct-swatch.scene,#scr-overlay.plain-only #ct-upload,#scr-overlay.plain-only #orient-toggle,#scr-overlay.plain-only #card-photo-row,#scr-overlay.plain-only .ct-sep{display:none!important}
+#scr-overlay.plan-card #ct-upload,#scr-overlay.plan-card #orient-toggle,#scr-overlay.plan-card #card-photo-row{display:none!important}
+#scr-overlay.plan-card #scr-canvas{margin:0 auto}
 #card-theme-row{display:flex;gap:8px;align-items:center;width:100%;max-width:440px;flex-wrap:wrap}
 .ct-lbl{font-size:11.5px;color:rgba(255,255,255,.75);letter-spacing:.08em;text-transform:uppercase;flex-shrink:0}
 .ct-swatch{width:28px;height:28px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:all .15s;flex-shrink:0}
@@ -2059,6 +2061,10 @@ body.light #home-watermark{
 .peb-txt{flex:1;min-width:0}
 .peb-name{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .peb-st{font-family:'Crimson Pro',serif;font-size:15px;color:var(--text-d);margin-top:2px}
+.pl-foot{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.pl-foot button{flex:1;min-height:44px;background:none;border:1px solid var(--border);border-radius:10px;color:var(--text-d);font-size:13px;font-weight:600;padding:8px;cursor:pointer}
+.pl-foot button:active{border-color:var(--gold-d);color:var(--gold)}
+.peb-j + .peb-j{margin-top:8px}
 .peb-j{display:block;width:100%;background:none;border:1px dashed var(--border);border-radius:12px;padding:10px 12px;font-family:'Crimson Pro',serif;font-size:15px;color:var(--text-m);cursor:pointer;text-align:center}
 .peb-j:active{border-color:var(--gold-d);color:var(--gold)}
 .peb-go{background:var(--gold);color:var(--bg);border:none;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;font-family:'Inter',sans-serif}
@@ -2760,7 +2766,7 @@ body.lp-reader:has(#vpop.on) #lp-tab,body.lp-reader:has(#lp-nav.on) #lp-tab{disp
         <div class="tip-row"><span class="tip-ico">🗺️</span><span class="tip-txt"><strong>Search → Maps</strong> shows every Bible place on one map — tap a place to see what happened there. The classic atlas maps are below it; under each, <strong>📖 Verses, places &amp; journeys</strong> leads to the passages, journeys and places it shows. All of it works offline. In the reader, <strong>📍 Where</strong> maps the places in the chapter</span></div>
         <div class="tip-row"><span class="tip-ico">🔥</span><span class="tip-txt"><strong>The 🔥 flame</strong> in the header is your reading streak. It grows each day you read a chapter to the end — however you reached it: from a book, a plan, Search, <strong>Next</strong> or a link — and a 🛡️ shield, earned every 7 days, keeps your streak through a time away (a day or more); reading again within a day or so of your last reading also keeps it. <strong>Tap 🔥</strong> for your streak, a <strong>calendar of the days you read</strong> (tap a day to open the chapters you read) and your <strong>badges</strong>. A book read right through is ticked off in your Reading Journey</span></div>
         <div class="tip-row"><span class="tip-ico">✍️</span><span class="tip-txt"><strong>✍️ Reading Journal</strong> — at the end of every chapter, ✍️ opens a study called Reading Journal with today’s date and the chapter, ready for your thoughts. Tap the chapter in it to read it again; present, share or print it like any study</span></div>
-        <div class="tip-row"><span class="tip-ico">📅</span><span class="tip-txt"><strong>Plans tab</strong> — run Bible in a Year, the <strong>Chronological Bible in a Year</strong> (the whole Bible in the order it happened, the same as the church’s printed plan), NT in 30 Days and Proverbs in a Month, one or several at once, each at your own pace. A chapter checks off once you have read to the end of it, and the last one of the day brings a small glow: <strong>Day 1 goal achieved!</strong> <strong>✓ Mark read</strong> is for a day read from a printed Bible. Your next reading of each plan is on Home; <strong>⋯</strong> pauses, starts over or removes a plan</span></div>
+        <div class="tip-row"><span class="tip-ico">📅</span><span class="tip-txt"><strong>Plans tab</strong> — run Bible in a Year, the <strong>Chronological Bible in a Year</strong> (the whole Bible in the order it happened, the same as the church’s printed plan), NT in 30 Days and Proverbs in a Month, one or several at once, each at your own pace. A chapter checks off once you have read to the end of it, and the last one of the day brings a small glow: <strong>Day 1 goal achieved!</strong> <strong>✓ Mark read</strong> is for a day read from a printed Bible. Your next reading of each plan is on Home; <strong>📤 Share progress</strong> makes a picture with the plan, your days so far and the app’s address, to encourage others to read along. <strong>⋯</strong> pauses, starts over or removes a plan</span></div>
         <div class="tip-row"><span class="tip-ico">🔖</span><span class="tip-txt"><strong>My Verses</strong> — tap a verse, then <strong>🔖 Save</strong>, and put it in a list you name: a doctrine you often explain, verses for comfort, a lesson. A verse can be in any number of lists. In <strong>Notes → My Verses</strong>, open a list to put its verses in your order (↑ ↓ or ⇅ Bible order), make a picture of one with <strong>📸 Card</strong>, memorize one with <strong>⚔️ Drill</strong>, <strong>Share</strong> it, <strong>Present</strong> it as slides or add it to a study. A doctrine page can be saved as a list with <strong>🔖 Save to My Verses</strong>. Your old bookmarks are in a list called Bookmarks</span></div>
         <div class="tip-row"><span class="tip-ico">📸</span><span class="tip-txt"><strong>A screenshot from a list</strong> — open a My Verses list and tap <strong>📸 Screenshot</strong>, then tap up to 3 verses (from any books) and <strong>Make Screenshot</strong>. When you press and hold verses in a chapter and skip some, the screenshot reads <strong>John 3:16, 36</strong> and joins the words with <strong>…</strong>. To scroll while picking verses, just drag: a verse is picked when you lift your finger from a still tap.</span></div>
         <div class="tip-row"><span class="tip-ico">📝</span><span class="tip-txt"><strong>Notes tab</strong> — everything you have marked or written: <strong>My Verses</strong> (your own named lists), <strong>Highlights</strong>, verse <strong>Notes</strong> and your <strong>Studies</strong> from the 📝 notebook (tap one to open it, or ＋ New study). The search box looks through all of them</span></div>
@@ -4997,7 +5003,13 @@ function drawPhotoBase(ctx, W, H, radius, edge = true){
 
 // The certificate and the several-verse card are drawn plain: no scenes,
 // photo or portrait, so those buttons are put away while they show
-function scrPlainOnly(on){ document.getElementById('scr-overlay').classList.toggle('plain-only', on); }
+function scrPlainOnly(on){
+  const ov = document.getElementById('scr-overlay');
+  ov.classList.toggle('plain-only', on); ov.classList.remove('plan-card');
+  // the plan card chose its own background: the one before it comes back
+  if(S.scrPlan && S.cardBg === 'morning') S.cardBg = S._planBgWas;
+  S.scrPlan = null;
+}
 function openScrOverlay(verses, refLabel, hymn = null){
   S.scrCombined = false; S.scrCert = false; scrPlainOnly(false);
   S.scrVerses=verses;
@@ -5013,6 +5025,7 @@ function openScrOverlay(verses, refLabel, hymn = null){
 }
 
 function renderCanvas(theme){
+  if(S.scrPlan){ drawPlanCard(document.getElementById('scr-canvas')); return; }
   if(S.scrCert){ drawSwordCertificate(document.getElementById('scr-canvas')); return; }
   if(S.scrCombined){ drawCombinedCard(document.getElementById('scr-canvas')); return; }
   const verses = S.scrVerses || [];
@@ -13456,7 +13469,8 @@ function planEndBar(){
       ? `<button class="peb-go" onclick="openPlanChapter(${nx.bi},${nx.ci})">${nx.day !== day ? 'Day ' + (nx.day + 1) + ': ' : 'Next: '}${BOOKS[nx.bi]} ${nx.ci + 1} ›</button>`
       : `<button class="peb-go" onclick="showScreen('plans')">Plans ›</button>`;
     return `<div class="peb-row ${read ? 'read' : ''}"><div class="peb-txt"><div class="peb-name">${def.icon} ${escapeHtml(def.name)}</div><div class="peb-st">${status}</div></div>${go}</div>`;
-  }).join('') + journal;
+  }).join('') + journal + rows.filter(p => p.days[planDayOf(p.plan, bi, ci)] === todayStr()).slice(0, 1)
+    .map(p => `<button class="peb-j" onclick="planShare('${p.id}')">📤 Share your progress and invite others</button>`).join('');
 }
 // ✍️ The Reading Journal: one study, a dated heading per chapter written about,
 // with the chapter as a tappable reference — then the cursor waits under it
@@ -13551,6 +13565,7 @@ function renderPlansScreen(){
       const def = PLAN_DEFS[p.plan], took = planDaysBetween(p.start, p.fin);
       return `<div class="pl-fin"><span class="pl-fin-ico">🏆</span><div class="pl-tt"><div class="pl-name">${escapeHtml(def.name)}</div>
         <div class="pl-sub">${planDateLbl(p.start)}${p.start !== '?' ? ' – ' : ''}${planDateLbl(p.fin)}${took ? ` · ${took} day${took === 1 ? '' : 's'}` : ''}</div></div>
+        <button class="pl-mini" onclick="planShare('${p.id}')">📤 Share</button>
         ${running.has(p.plan) ? '' : `<button class="pl-mini" onclick="startPlan('${p.plan}')">Read again</button>`}</div>`;
     }).join('');
   }
@@ -13583,7 +13598,7 @@ function planCard(p){
         <button class="pl-btn ghost" onclick="planMarkDay('${p.id}',${cur})" title="For a day read from a printed Bible or listened to">✓ Mark read</button>
       </div>
     </div>
-    <button class="pl-daystoggle" onclick="planToggleDays('${p.id}')" aria-expanded="${open}">${open ? 'Hide days ▴' : `All ${def.days} days ▾`}</button>
+    <div class="pl-foot"><button onclick="planToggleDays('${p.id}')" aria-expanded="${open}">${open ? 'Hide days ▴' : `All ${def.days} days ▾`}</button><button class="pl-share" onclick="planShare('${p.id}')">📤 Share progress</button></div>
     ${open ? planDayGrid(p) : ''}
   </div>`;
 }
@@ -13635,6 +13650,89 @@ async function planMenu(id){
     if(await appConfirm(`Remove ${def.name}? Your ${n} day${n === 1 ? '' : 's'} read will be removed with it.`, 'Remove', true))
       planSetStatus(id, 'removed');
   }
+}
+/* ── 📤 Share a plan's progress ──
+   A tall picture (1080 × 1350) for a group chat or a social page: the plan,
+   the days so far, a verse about the Word and an invitation to read along.
+   It is meant to encourage others, so there is no streak or percentage on it. */
+const PLAN_SHARE_VERSES = [
+  ['Thy word is a lamp unto my feet, and a light unto my path.', 'Psalm 119:105'],
+  ['How sweet are thy words unto my taste! yea, sweeter than honey to my mouth!', 'Psalm 119:103'],
+  ['O taste and see that the LORD is good: blessed is the man that trusteth in him.', 'Psalm 34:8'],
+  ['The entrance of thy words giveth light; it giveth understanding unto the simple.', 'Psalm 119:130'],
+  ['The grass withereth, the flower fadeth: but the word of our God shall stand for ever.', 'Isaiah 40:8'],
+  ['Open thou mine eyes, that I may behold wondrous things out of thy law.', 'Psalm 119:18'],
+];
+function planShareText(p){
+  const def = PLAN_DEFS[p.plan], n = planDaysDone(p);
+  return `${p.fin ? `I finished reading ${def.name}.` : n ? `I’m reading ${def.name}: day ${n} of ${def.days}.` : `I’m starting ${def.name}.`} Come read along! ${APP_URL}`;
+}
+function planShare(id){
+  const p = plansData().list.find(x => x.id === id);
+  if(!planOk(p)) return;
+  scrPlainOnly(false);
+  S.scrCombined = false; S.scrCert = false; S.scrVerses = []; S.scrHymn = null;
+  S.scrPlan = id; S.scrRef = PLAN_DEFS[p.plan].name;
+  S._planBgWas = S.cardBg; S.cardBg = 'morning';   // the open Bible, until another style is chosen
+  const ov = document.getElementById('scr-overlay');
+  ov.classList.add('plan-card');
+  _syncCardStyleUI();
+  renderCanvas(S.cardTheme);
+  scrOverlayShow();
+  if(document.fonts && document.fonts.load)
+    Promise.all([document.fonts.load('400 40px "IM Fell English"'), document.fonts.load(cardFont(400, 24)), document.fonts.load(cardFont(600, 24)), document.fonts.load(cardFont('italic 400', 24))])
+      .then(() => { if(S.scrPlan && ov.classList.contains('on')) renderCanvas(S.cardTheme); }).catch(() => {});
+}
+function drawPlanCard(canvas){
+  const p = plansData().list.find(x => x.id === S.scrPlan);
+  if(!planOk(p)) return;
+  const def = PLAN_DEFS[p.plan], n = planDaysDone(p), W = 540, H = 675, PAD = 44, ctx = canvas.getContext('2d');
+  const photo = !!CARD_SCENES[S.cardBg], t = photo ? PHOTO_T : CARD_THEMES[S.cardTheme || 'dark'];
+  canvas.width = W * 2; canvas.height = H * 2;
+  canvas.style.width = '300px'; canvas.style.height = '375px';
+  canvas.classList.remove('editable');
+  document.getElementById('wp-hint').hidden = true;
+  ctx.resetTransform(); ctx.scale(2, 2);
+  if(photo) drawPhotoBase(ctx, W, H, 0, false); else drawCardBase(ctx, W, H, PAD, t, 0);
+  const fell = z => `400 ${z}px "IM Fell English", Georgia, serif`;
+  // Words centred at y, made smaller (then broken in two) to keep to the card
+  const line = (txt, y, font, size, min, col, lh = 1.16) => {
+    ctx.textAlign = 'center'; ctx.fillStyle = col;
+    for(ctx.font = font(size); size > min && ctx.measureText(txt).width > W - 2 * PAD; ctx.font = font(size)) size--;
+    let ls = wrapText(ctx, txt, W - 2 * PAD);
+    if(ls.length > 2) ls = [ls[0], ls.slice(1).join(' ')];
+    if(ls[1]){ while(ls[1].length > 4 && ctx.measureText(ls[1]).width > W - 2 * PAD) ls[1] = ls[1].replace(/.…?$/, '…'); }
+    ls.forEach((l, i) => ctx.fillText(l, W / 2, y + i * size * lh));
+    return y + (ls.length - 1) * size * lh;
+  };
+  ctx.globalAlpha = .9;
+  line(p.fin ? 'Finished, by God’s grace' : n ? 'Reading God’s word' : 'Starting today in God’s word', 62, z => cardFont('italic 400', z), 25, 16, t.text);
+  ctx.globalAlpha = 1;
+  let y = line(def.name, 112, fell, 46, 32, t.ref);
+  // The ring: the days read so far
+  const R = 88, cy = y + 42 + R;
+  ctx.lineWidth = 13; ctx.lineCap = 'round';
+  ctx.strokeStyle = t.ref; ctx.globalAlpha = .24; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+  if(n){ ctx.beginPath(); ctx.arc(W / 2, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, n / def.days)); ctx.stroke(); }
+  ctx.textAlign = 'center'; ctx.fillStyle = t.text;
+  ctx.font = cardFont(400, 23); ctx.fillText('Day', W / 2, cy - 34);
+  ctx.font = cardFont(600, 64); ctx.fillText(Math.max(1, n), W / 2, cy + 20);
+  ctx.font = cardFont(400, 23); ctx.fillText(`of ${def.days}`, W / 2, cy + 49);
+  y = cy + R + 44;
+  // What was read last (or comes first)
+  const last = Object.keys(p.days).map(Number).sort((a, b) => a - b).pop();
+  if(!p.fin) y = line(`${n ? 'Just read' : 'First up'}: ${planDayLabel(p.plan, n ? last : 0)}`, y, z => cardFont(600, z), 24, 19, t.text, 1.2);
+  // A verse, in the space that is left
+  const [v, ref] = PLAN_SHARE_VERSES[n % PLAN_SHARE_VERSES.length], FOOT = H - 46, INV = FOOT - 62;
+  ctx.font = cardFont('italic 400', 22);
+  const vl = wrapText(ctx, v, W - 2 * PAD - 30), vh = vl.length * 28 + 24, top = (y + INV - 34) / 2 - vh / 2 + 22;
+  ctx.fillStyle = t.text; vl.forEach((l, i) => ctx.fillText(l, W / 2, top + i * 28));
+  ctx.fillStyle = t.ref; ctx.font = cardFont(600, 18); ctx.fillText(ref, W / 2, top + vl.length * 28);
+  line('Come read along!', INV, fell, 36, 24, t.ref);
+  drawRule(ctx, PAD + 40, W - PAD - 40, FOOT - 36, t);
+  // Who it is from and where to find it: the address large enough to read in a chat
+  ctx.fillStyle = t.text; ctx.font = cardFont(600, 26); ctx.fillText(CARD_URL, W / 2, FOOT);
+  ctx.globalAlpha = .85; ctx.font = cardFont(400, 17); ctx.fillText(CARD_CHURCH, W / 2, FOOT + 25); ctx.globalAlpha = 1;
 }
 function planSetStatus(id, st){
   const d = plansData(), p = d.list.find(x => x.id === id);
@@ -15030,10 +15128,11 @@ function closeCLOverlay(e){
 
 /* ── Share existing verse screenshots ── */
 function shareScreenshot(){
+  const pl = S.scrPlan && plansData().list.find(x => x.id === S.scrPlan);
   document.getElementById('scr-canvas').toBlob(blob=>{
     const file = new File([blob],`${(S.scrRef||'verse').replace(/[: ]/g,'_')}.png`,{type:'image/png'});
     if(navigator.share && navigator.canShare({files:[file]})){
-      navigator.share({files:[file], title:S.scrRef||'Bible Verse', text:`${S.scrRef} (KJV) — Faith Baptist Church`});
+      navigator.share({files:[file], title:S.scrRef||'Bible Verse', text: pl ? planShareText(pl) : `${S.scrRef} (KJV) — Faith Baptist Church`}).catch(() => {});
     } else { downloadScreenshot(); }
   });
 }
@@ -15229,7 +15328,7 @@ const HINTS = {
   verse:    {i:'🔖', t:'Keep this verse', b:'Tap a colour to <b>highlight</b> it (<b>✏️</b> gives each colour a meaning). <b>🔖 Save</b> puts it in a list of your own — a doctrine you share, verses for comfort, a lesson. <b>Note</b> keeps your thoughts beside it. When a hymn stands on the verse, <b>🎵 A hymn on this verse</b> opens it. <b>Add to Screenshot</b> gathers up to 3 verses, from anywhere, onto one picture.', at:'#pa-bm'},
   mylist:   {i:'🔖', t:'Your list', b:'<b>↑ ↓</b> put the verses in your order. <b>📸 Card</b> makes a picture of a verse to share (<b>📸 Screenshot</b> under the buttons puts up to 3 verses on one), and <b>⚔️ Drill</b> sends it to Sword Drill to memorize. At the top, <b>🎦 Present</b> shows the whole list as slides.', at:'#screen-saved .col-it-ctl'},
   calendar: {i:'🔥', t:'Your days in the Word', b:'Each shaded day is a day you read — the darker, the more chapters. <b>Tap a day</b> to see what you read and open it again. Your <b>badges</b> are below. A chapter counts once you read to the end of it.', at:'#sp-cal'},
-  plans:    {i:'📅', t:'Reading Plans', b:'Pick a plan and read <b>at your own pace</b> — you can run more than one. A chapter checks off when you reach the end of it, or hear it through on the 🔊 audio Bible, and your 🔥 streak grows each day you read.', at:'#plans-inner .pl-btn'},
+  plans:    {i:'📅', t:'Reading Plans', b:'Pick a plan and read <b>at your own pace</b> — you can run more than one. A chapter checks off when you reach the end of it, or hear it through on the 🔊 audio Bible, and your 🔥 streak grows each day you read. <b>📤 Share progress</b> makes a picture that invites others to read along.', at:'#plans-inner .pl-btn'},
   notes:    {i:'📝', t:'Your Notes', b:'Everything you have kept is here: <b>My Verses</b> (lists you name), your <b>Highlights</b>, verse <b>Notes</b> and your <b>Studies</b>. The box at the top searches all of it.', at:'#tab-bm'},
   notebook: {i:'✍️', t:'Your Study Notebook', b:'Write a lesson or sermon here. <b>🔖</b> brings in verses from your lists, <b>📝＋</b> anywhere in the app adds to it, and <b>🎦 Present</b> turns it into slides.', at:'#nb-tools button', tt:'notebook'},
   search:   {i:'🔎', t:'Look anything up', b:'Type a verse (“John 3:16”), a word or a phrase. Or open a tool below — <b>Doctrines</b>, the <b>Dictionary</b>, <b>Topics</b>, <b>Maps</b>, the <b>Timeline</b> and more.', at:'#s-input'},

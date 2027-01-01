@@ -826,6 +826,29 @@ check('plans: a day finished brings a glow once, at the end of its last chapter,
   assert(/Plan finished!/.test(fin) && /Well done, thou good and faithful servant/.test(fin), `finished: ${fin}`);
 });
 
+check('plans: 📤 Share progress makes a picture of the plan, and Back returns to the plans', async p => {
+  await p.evaluate(() => { LS.set('kjv_nudge_asked', true); startPlan('nt30'); S.cardBg = null; const d = plansData(); planMarkDay(d.list[0].id, 0); showScreen('plans');
+    window.__txt = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function(t, x, y){ const w = this.measureText(t).width; __txt.push([String(t), x - w / 2, x + w / 2, y]); return f.apply(this, arguments); }; });
+  await p.evaluate(() => { __txt.length = 0; document.querySelector('.pl-share').click(); }); await sleep(900);
+  const look = () => p.evaluate(() => { const c = document.getElementById('scr-canvas'), x = __txt.splice(0); return {on: document.getElementById('scr-overlay').classList.contains('on'), w: c.width, h: c.height, t: x.map(a => a[0]).join(' '), out: x.filter(a => a[1] < 20 || a[2] > 520 || a[3] > 665).map(a => a[0])}; });
+  const r = await look();
+  assert(r.on && r.w === 1080 && r.h === 1350, `picture ${JSON.stringify(r)}`);
+  ['New Testament in 30 Days', 'of 30', 'Just read: Matthew 1–9', 'Come read along!', 'fbckjv.app/KJVBible', 'Faith Baptist Church'].forEach(w => assert(r.t.includes(w), `missing "${w}": ${r.t}`));
+  assert(!r.out.length, `off the card: ${r.out}`);
+  assert(/day 1 of 30\. Come read along! https:\/\/fbckjv\.app\/KJVBible\/$/.test(await p.evaluate(() => planShareText(plansData().list[0]))), 'the message has no link');
+  // the longest days and names stay on the card
+  const far = await p.evaluate(() => { const bad = []; getChronDays().forEach((_, i) => { const d = plansData(); d.list = [{id: 'x', plan: 'chron', start: '2027-01-01', st: 'active', days: {[i]: '2027-01-01'}, chs: {}, fin: null}]; if(i % 7 && planDayLabel('chron', i).length < 45) return; plansSave(d); S.scrPlan = 'x'; __txt.length = 0; renderCanvas(S.cardTheme); __txt.forEach(a => { if(a[1] < 20 || a[2] > 520) bad.push(a[0]); }); }); return bad; });
+  assert(!far.length, `off the card: ${far.slice(0, 3).join(' | ')}`);
+  // every verse on it is the King James text
+  const kjv = await p.evaluate(async () => { const bad = []; for(const [v, ref] of PLAN_SHARE_VERSES){ const m = ref.match(/^(.+) (\d+):(\d+)$/), d = await fetchBook(m[1] === 'Psalm' ? 'Psalms' : m[1]); if(d.chapters[m[2] - 1].verses[m[3] - 1].text !== v) bad.push(ref); } return bad; });
+  assert(!kjv.length, `not the KJV text: ${kjv}`);
+  await p.goBack(); await sleep(400);
+  const b = await p.evaluate(() => ({on: document.getElementById('scr-overlay').classList.contains('on'), s: S.screen}));
+  assert(!b.on && b.s === 'plans', `Back: ${JSON.stringify(b)}`);
+  await p.evaluate(() => openScrOverlay([{r: 'John 3:16', t: 'x'}], 'John 3:16'));
+  assert(await p.evaluate(() => S.cardBg === null && !S.scrPlan), 'the verse card kept the plan card\'s background');
+});
+
 check('New Year: the invitation comes once from January 1 to 7, leads to the plans and the verse, and Back returns', async (p, ctx, browser, base) => {
   const on = q => q.evaluate(() => document.getElementById('ny-sheet').classList.contains('on'));
   // the app opened on a day, with this much already kept on the phone
