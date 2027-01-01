@@ -892,6 +892,27 @@ sup.vsuper{font-size:11.5px;color:var(--gold-t);font-weight:700;margin-right:2px
 #mt-text .mt-title{font-family:'IM Fell English',serif;font-size:16px;color:var(--gold)}
 #mt-text .mt-sub{font-size:12px;color:var(--text-d)}
 
+/* A plan day finished: a glow and a small card, gone by itself. Taps go through it. */
+#day-glow{position:fixed;inset:0;z-index:590;pointer-events:none;display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;overflow:hidden}
+#day-glow.on{display:flex}
+#day-glow.show{opacity:1}
+#dg-burst,#dg-ring,#dg-sparks{position:absolute;left:50%;top:50%}
+#dg-burst{width:150vmax;height:150vmax;margin:-75vmax;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 60%,transparent) 0,color-mix(in srgb,var(--gold) 22%,transparent) 22%,transparent 50%);opacity:0}
+#dg-ring{width:220px;height:220px;margin:-110px;border-radius:50%;border:3px solid var(--gold);opacity:0}
+#dg-sparks i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--gold);opacity:0}
+#day-glow.show #dg-burst{animation:dgBurst 2.6s ease-out both}
+#day-glow.show #dg-ring{animation:dgRing 1.1s ease-out both}
+#day-glow.show #dg-sparks i{animation:dgSpark 1.3s cubic-bezier(.15,.7,.3,1) both}
+#dg-card{position:relative;background:var(--bg2);border:1px solid var(--gold);border-radius:20px;padding:22px 28px;max-width:min(330px,84vw);text-align:center;box-shadow:0 10px 44px rgba(0,0,0,.45),0 0 50px color-mix(in srgb,var(--gold) 45%,transparent)}
+#day-glow.show #dg-card{animation:dgCard .6s cubic-bezier(.2,1.4,.4,1) both}
+#dg-t{font-family:'IM Fell English',serif;font-size:27px;line-height:1.15;color:var(--gold);margin-top:8px}
+#dg-s{font-family:'Crimson Pro',serif;font-size:18px;line-height:1.3;color:var(--text);margin-top:6px}
+@keyframes dgBurst{0%{opacity:0;transform:scale(.15)}25%{opacity:1}100%{opacity:0;transform:scale(1)}}
+@keyframes dgRing{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes dgSpark{0%{opacity:0;transform:rotate(var(--a)) translateX(50px)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.3)}}
+@keyframes dgCard{0%{transform:scale(.7)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#day-glow.show *{animation:none!important}}
+
 /* Streak info panel */
 #streak-panel{
   position:fixed;inset:0;background:rgba(0,0,0,.65);
@@ -2739,7 +2760,7 @@ body.lp-reader:has(#vpop.on) #lp-tab,body.lp-reader:has(#lp-nav.on) #lp-tab{disp
         <div class="tip-row"><span class="tip-ico">🗺️</span><span class="tip-txt"><strong>Search → Maps</strong> shows every Bible place on one map — tap a place to see what happened there. The classic atlas maps are below it; under each, <strong>📖 Verses, places &amp; journeys</strong> leads to the passages, journeys and places it shows. All of it works offline. In the reader, <strong>📍 Where</strong> maps the places in the chapter</span></div>
         <div class="tip-row"><span class="tip-ico">🔥</span><span class="tip-txt"><strong>The 🔥 flame</strong> in the header is your reading streak. It grows each day you read a chapter to the end — however you reached it: from a book, a plan, Search, <strong>Next</strong> or a link — and a 🛡️ shield, earned every 7 days, keeps your streak through a time away (a day or more); reading again within a day or so of your last reading also keeps it. <strong>Tap 🔥</strong> for your streak, a <strong>calendar of the days you read</strong> (tap a day to open the chapters you read) and your <strong>badges</strong>. A book read right through is ticked off in your Reading Journey</span></div>
         <div class="tip-row"><span class="tip-ico">✍️</span><span class="tip-txt"><strong>✍️ Reading Journal</strong> — at the end of every chapter, ✍️ opens a study called Reading Journal with today’s date and the chapter, ready for your thoughts. Tap the chapter in it to read it again; present, share or print it like any study</span></div>
-        <div class="tip-row"><span class="tip-ico">📅</span><span class="tip-txt"><strong>Plans tab</strong> — run Bible in a Year, the <strong>Chronological Bible in a Year</strong> (the whole Bible in the order it happened, the same as the church’s printed plan), NT in 30 Days and Proverbs in a Month, one or several at once, each at your own pace. A chapter checks off once you have read to the end of it; <strong>✓ Mark read</strong> is for a day read from a printed Bible. Your next reading of each plan is on Home; <strong>⋯</strong> pauses, starts over or removes a plan</span></div>
+        <div class="tip-row"><span class="tip-ico">📅</span><span class="tip-txt"><strong>Plans tab</strong> — run Bible in a Year, the <strong>Chronological Bible in a Year</strong> (the whole Bible in the order it happened, the same as the church’s printed plan), NT in 30 Days and Proverbs in a Month, one or several at once, each at your own pace. A chapter checks off once you have read to the end of it, and the last one of the day brings a small glow: <strong>Day 1 goal achieved!</strong> <strong>✓ Mark read</strong> is for a day read from a printed Bible. Your next reading of each plan is on Home; <strong>⋯</strong> pauses, starts over or removes a plan</span></div>
         <div class="tip-row"><span class="tip-ico">🔖</span><span class="tip-txt"><strong>My Verses</strong> — tap a verse, then <strong>🔖 Save</strong>, and put it in a list you name: a doctrine you often explain, verses for comfort, a lesson. A verse can be in any number of lists. In <strong>Notes → My Verses</strong>, open a list to put its verses in your order (↑ ↓ or ⇅ Bible order), make a picture of one with <strong>📸 Card</strong>, memorize one with <strong>⚔️ Drill</strong>, <strong>Share</strong> it, <strong>Present</strong> it as slides or add it to a study. A doctrine page can be saved as a list with <strong>🔖 Save to My Verses</strong>. Your old bookmarks are in a list called Bookmarks</span></div>
         <div class="tip-row"><span class="tip-ico">📸</span><span class="tip-txt"><strong>A screenshot from a list</strong> — open a My Verses list and tap <strong>📸 Screenshot</strong>, then tap up to 3 verses (from any books) and <strong>Make Screenshot</strong>. When you press and hold verses in a chapter and skip some, the screenshot reads <strong>John 3:16, 36</strong> and joins the words with <strong>…</strong>. To scroll while picking verses, just drag: a verse is picked when you lift your finger from a still tap.</span></div>
         <div class="tip-row"><span class="tip-ico">📝</span><span class="tip-txt"><strong>Notes tab</strong> — everything you have marked or written: <strong>My Verses</strong> (your own named lists), <strong>Highlights</strong>, verse <strong>Notes</strong> and your <strong>Studies</strong> from the 📝 notebook (tap one to open it, or ＋ New study). The search box looks through all of them</span></div>
@@ -3285,6 +3306,9 @@ body.lp-reader:has(#vpop.on) #lp-tab,body.lp-reader:has(#lp-nav.on) #lp-tab{disp
   <div id="mt-icon"></div>
   <div id="mt-text"></div>
 </div>
+
+<!-- A PLAN DAY FINISHED -->
+<div id="day-glow" role="status"><div id="dg-burst"></div><div id="dg-ring"></div><div id="dg-sparks"></div><div id="dg-card"></div></div>
 
 <!-- STREAK INFO PANEL -->
 <div id="streak-panel" onclick="closeStreakPanel(event)">
@@ -5466,6 +5490,7 @@ function nextCh(){
 }
 
 function showScreen(name, pushHistory=true){
+  if(S._dgGo) S._dgGo(); // leaving the chapter a plan's day ended in
   if(name !== 'search') captureSearchSpot();
   // Leaving a chapter: keep its place, so 📖 at the top can take you back
   if(S.screen === 'reader' && name !== 'reader' && S.book && S.bookData)
@@ -13198,7 +13223,7 @@ function startPlan(planId){
 }
 
 // Record a chapter as read in every active plan it belongs to
-function planCountChapter(bi, ci){
+function planCountChapter(bi, ci, hold = 0){
   const d = plansData(), key = planChKey(bi, ci), today = todayStr();
   let changed = false;
   const msgs = [];
@@ -13209,10 +13234,10 @@ function planCountChapter(bi, ci){
   });
   if(!changed) return;
   plansSave(d);
+  if(msgs.length) dayCelebrate(msgs[msgs.length - 1], hold);
   recordActivity();
   plansAfterChange();
   badgesCheck();
-  if(msgs.length) showToast(msgs[msgs.length - 1]);
 }
 // Mark any day whose chapters are all read; returns true if one was marked
 function planCompleteDays(p, today, msgs){
@@ -13223,13 +13248,13 @@ function planCompleteDays(p, today, msgs){
     if(i in p.days) continue;
     if(getPlanDayReadings(p.plan, i).every(([b, c]) => planChKey(b, c) in p.chs)){
       p.days[i] = today; any = true;
-      msgs.push(`✓ Day ${i + 1} read · ${planDaysDone(p)} of ${def.days} — ${def.name}`);
+      msgs.push({p, day: i});
       lim = Math.min(def.days - 1, planCurDay(p) + 1);
     }
   }
   if(any && planDaysDone(p) >= def.days){
     p.fin = today;
-    msgs.push(`🏆 ${def.name} finished! Well done, thou good and faithful servant`);
+    msgs.push({p});
   }
   return any;
 }
@@ -13237,17 +13262,43 @@ function planCompleteDays(p, today, msgs){
 function planMarkDay(id, day){
   const d = plansData(), p = d.list.find(x => x.id === id), today = todayStr();
   if(!planOk(p) || (day in p.days)) return;
-  getPlanDayReadings(p.plan, day).forEach(([b, c]) => { const k = planChKey(b, c); if(!(k in p.chs)) p.chs[k] = today; logChapterRead(b, c); });
+  const reads = getPlanDayReadings(p.plan, day);
+  reads.forEach(([b, c]) => { const k = planChKey(b, c); if(!(k in p.chs)) p.chs[k] = today; });
   const msgs = [];
   p.days[day] = today;
-  msgs.push(`✓ Day ${day + 1} read · ${planDaysDone(p)} of ${PLAN_DEFS[p.plan].days} — ${PLAN_DEFS[p.plan].name}`);
+  msgs.push({p, day});
   planCompleteDays(p, today, msgs);
-  if(!p.fin && planDaysDone(p) >= PLAN_DEFS[p.plan].days){ p.fin = today; msgs.push(`🏆 ${PLAN_DEFS[p.plan].name} finished! Well done, thou good and faithful servant`); }
+  if(!p.fin && planDaysDone(p) >= PLAN_DEFS[p.plan].days){ p.fin = today; msgs.push({p}); }
   plansSave(d);
+  dayCelebrate(msgs[msgs.length - 1]);
+  reads.forEach(([b, c]) => logChapterRead(b, c));
   recordActivity();
   plansAfterChange();
   badgesCheck();
-  showToast(msgs[msgs.length - 1]);
+}
+// A plan's day finished ({p, day}), or the whole plan ({p}): a burst of gold
+// and a small card for a moment, after `hold` ms or on leaving the chapter,
+// whichever is first. Book and badge cards wait until it is gone.
+function dayCelebrate({p, day}, hold = 0){
+  const def = PLAN_DEFS[p.plan], fin = day === undefined, n = planDaysDone(p), ms = fin ? 5200 : 3200;
+  const wait = Math.max(hold, (S._celebUntil || 0) - Date.now());
+  S._celebUntil = Date.now() + wait + ms + 400;
+  clearTimeout(S._dgT);
+  const show = () => {
+    clearTimeout(S._dgT); S._dgGo = null;
+    const el = document.getElementById('day-glow');
+    document.getElementById('dg-sparks').innerHTML = Array.from({length: 16}, (_, i) => `<i style="--a:${i * 22.5}deg;--d:${i % 2 ? 210 : 270}px"></i>`).join('');
+    document.getElementById('dg-card').innerHTML = `${planRing(n / def.days * 100, 64)}
+      <div id="dg-t">${fin ? '🏆 Plan finished!' : `Day ${day + 1} goal achieved!`}</div>
+      <div id="dg-s">${escapeHtml(def.name)}<br>${fin ? 'Well done, thou good and faithful servant' : `${n} of ${def.days} days`}</div>`;
+    el.classList.remove('show'); el.classList.add('on');
+    void el.offsetWidth; // start the glow afresh
+    el.classList.add('show');
+    if(fin) confettiBurst();
+    S._dgT = setTimeout(() => { el.classList.remove('show'); S._dgT = setTimeout(() => el.classList.remove('on'), 450); }, ms);
+  };
+  S._dgGo = hold ? show : null;
+  S._dgT = setTimeout(show, wait);
 }
 function plansAfterChange(){
   nudgeSync();
@@ -13349,6 +13400,7 @@ function syncRefreshExtra(keys){ if(keys.includes(PLANS_KEY)) plansAfterChange()
 // been on screen, after at least PLAN_READ_MS on the chapter.
 let _prw = null;
 function planReadWatch(){
+  if(S._dgGo) S._dgGo();
   if(_prw) clearTimeout(_prw.timer);
   _prw = null;
   const bi = BOOKS.indexOf(S.book), ci = S.ch;
@@ -13367,8 +13419,10 @@ function planReadCheck(){
   const blocks = document.querySelectorAll('#verses .vblock'), last = blocks[blocks.length - 1];
   if(!last || last.getBoundingClientRect().top > window.innerHeight - 60) return;
   w.done = true;
+  // The closing verses are only now on the screen: time to read them comes first
+  const words = [...blocks].filter(b => b.getBoundingClientRect().bottom > innerHeight / 2).reduce((n, b) => n + b.textContent.split(/\s+/).length, 0);
+  planCountChapter(w.bi, w.ci, Math.min(14000, Math.max(3000, words * 260))); // before the log, so its glow comes before a book's or a badge's
   logChapterRead(w.bi, w.ci);
-  planCountChapter(w.bi, w.ci);
 }
 document.getElementById('screen-reader')?.addEventListener('scroll', () => { if(_prw && !_prw.done) planReadCheck(); }, {passive: true});
 
@@ -13668,7 +13722,8 @@ function logChapterRead(bi, ci){
 }
 // A book read right through, the first time: the milestone card and confetti
 function bookCelebrate(bi){
-  S._celebUntil = Date.now() + 700 + 4700; // badges earned with it wait their turn
+  const wait = Math.max(700, (S._celebUntil || 0) - Date.now()); // after a plan day's glow
+  S._celebUntil = Date.now() + wait + 4700; // badges earned with it wait their turn
   setTimeout(() => {
     const n = S.booksRead.size, toast = document.getElementById('milestone-toast');
     document.getElementById('mt-icon').textContent = '📚';
@@ -13676,7 +13731,7 @@ function bookCelebrate(bi){
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 4500);
     confettiBurst();
-  }, 700);
+  }, wait);
 }
 // Confetti over the whole screen (the Sword Drill kind)
 function confettiBurst(){
@@ -17320,8 +17375,8 @@ function scourbyHeard(ts, t, ended){
 function chapterHeard(bi, ci){
   if(bi < 0 || ci < 0 || ci >= CH_COUNTS[bi]) return;
   if(_prw && _prw.bi === bi && _prw.ci === ci){ clearTimeout(_prw.timer); _prw.done = true; }
-  logChapterRead(bi, ci);
   planCountChapter(bi, ci);
+  logChapterRead(bi, ci);
   if(S.screen === 'reader' && BOOKS.indexOf(S.book) === bi && S.ch === ci) planEndBar();
   if(S.screen === 'chapters' && BOOKS.indexOf(S.book) === bi) chGridMarks();
 }

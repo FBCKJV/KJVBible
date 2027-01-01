@@ -803,6 +803,29 @@ check('plans: the Chronological Bible in a Year reads every chapter once, as the
   assert(r.biy === 'Genesis 1–4' && r.nt === 'Matthew 20–28, Mark 1', `other plans ${r.biy} | ${r.nt}`);
 });
 
+check('plans: a day finished brings a glow once, at the end of its last chapter, and it goes by itself', async p => {
+  const at = () => p.evaluate(() => { const g = document.getElementById('day-glow'); return {on: g.classList.contains('show'), t: document.getElementById('dg-card').textContent.replace(/\s+/g, ' ')}; });
+  await p.evaluate(() => { startPlan('nt30'); const r = getPlanDayReadings('nt30', 0); r.slice(0, -1).forEach(([b, c]) => planCountChapter(b, c)); window.__last = r[r.length - 1]; });
+  await sleep(200);
+  assert(!(await at()).on, 'the glow came before the day was done');
+  await p.evaluate(() => openPlanChapter(...__last)); await sleep(1500);
+  assert(!(await at()).on, 'the glow came on opening the last chapter');
+  await p.evaluate(() => { _prw.t0 -= 600000; const v = document.querySelectorAll('#verses .vblock'); v[v.length - 1].scrollIntoView(); });
+  await sleep(1500);
+  assert(!(await at()).on, 'the glow covers the closing verses before they can be read');
+  await p.evaluate(() => showScreen('plans')); await sleep(700); // leaving brings it at once
+  const r = await at();
+  assert(r.on && /Day 1 goal achieved!/.test(r.t) && /1 of 30 days/.test(r.t), `at the last verse: ${JSON.stringify(r)}`);
+  assert(await p.evaluate(() => !document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('#day-glow')), 'the glow blocks taps');
+  await sleep(3600);
+  assert(!(await p.evaluate(() => document.getElementById('day-glow').classList.contains('on'))), 'the glow did not go away');
+  await p.evaluate(() => { planReadWatch(); planCountChapter(...__last); }); await sleep(200);
+  assert(!(await at()).on, 'the glow came twice for one day');
+  // finishing the plan says so
+  const fin = await p.evaluate(async () => { const d = plansData(), q = d.list[0]; for(let i = 1; i < 29; i++) q.days[i] = '2027-01-01'; plansSave(d); S._celebUntil = 0; planMarkDay(q.id, 29); await new Promise(r => setTimeout(r, 200)); return document.getElementById('dg-card').textContent; });
+  assert(/Plan finished!/.test(fin) && /Well done, thou good and faithful servant/.test(fin), `finished: ${fin}`);
+});
+
 check('New Year: the invitation comes once from January 1 to 7, leads to the plans and the verse, and Back returns', async (p, ctx, browser, base) => {
   const on = q => q.evaluate(() => document.getElementById('ny-sheet').classList.contains('on'));
   // the app opened on a day, with this much already kept on the phone
