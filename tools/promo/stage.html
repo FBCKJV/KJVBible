@@ -50,7 +50,7 @@ body.base .phone,body.base .lid{border-color:transparent}
 .card .pills{display:flex;gap:18px;font-family:Inter;font-size:26px;margin-top:6px}
 .card .pills span{border:1.5px solid rgba(212,162,76,.5);border-radius:40px;padding:12px 26px;color:var(--text)}
 .card .url{font-family:Inter;font-weight:600;font-size:56px;color:var(--gold);margin-top:40px;letter-spacing:.5px}
-.card .church{font-family:Inter;font-size:20px;letter-spacing:5px;text-transform:uppercase;color:var(--text-m);margin-top:36px}
+.card .church{font-family:Inter;font-size:26px;letter-spacing:2px;color:var(--text-m);margin-top:36px}
 .verse{font-family:'Crimson Pro';font-style:italic;font-size:34px;color:var(--text-m)}
 </style></head><body>
 <div class="bg"></div>
@@ -106,7 +106,7 @@ else if(mode==='outro'){R.innerHTML=`<div class="card"><div class="cross">✝</d
  <div class="pills"><span>King James only</span><span>Free</span><span>No download</span><span>No account</span><span>No ads</span></div>
  <div class="sub" style="margin-top:30px;font-size:38px">On any phone, tablet or computer. Share it with your church.</div>
  <div class="url">fbckjv.app/KJVBible</div>
- <div class="church">Faith Baptist Church of Plymouth County</div></div>`;}
+ <div class="church">KJVBible App</div></div>`;}
 else if(mode==='laptop'||mode==='present'){const c=C[mode];document.body.classList.add('base','wide');
  R.innerHTML=`<div class="wcap"><div class="kicker">${c[0]}</div><div class="title">${c[2]}</div><div class="body">${c[3]}</div></div><div class="lhole"></div><div class="lid"></div><div class="lbase"></div>`;}
 else{const c=C[mode];document.body.classList.add('base');
