@@ -1,4 +1,4 @@
-// FBC KJV Bible — Service Worker
+// KJVBible App — Service Worker
 // Version scheme: fbckjv-bible-vMAJOR[.MINOR]
 //   • Feature release  → bump MAJOR (v23 → v24) AND WHATS_NEW_VERSION in
 //     index.html, so the "What's New" pop-up fires and the one-pagers get
@@ -8,7 +8,7 @@
 // Bump CACHE_NAME on every deploy (either kind) — it invalidates the cache
 // and is read back by the app (refreshAppVersion) for the Settings display.
 
-const CACHE_NAME = 'fbckjv-bible-v65.07';
+const CACHE_NAME = 'fbckjv-bible-v65.08';
 
 // Bible maps + the concordance and Bible-names indexes — bundled static
 // assets, precached so they work offline.

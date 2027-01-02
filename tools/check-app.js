@@ -833,7 +833,7 @@ check('plans: 📤 Share progress makes a picture of the plan, and Back returns 
   const look = () => p.evaluate(() => { const c = document.getElementById('scr-canvas'), x = __txt.splice(0); return {on: document.getElementById('scr-overlay').classList.contains('on'), w: c.width, h: c.height, t: x.map(a => a[0]).join(' '), out: x.filter(a => a[1] < 20 || a[2] > 520 || a[3] > 665).map(a => a[0])}; });
   const r = await look();
   assert(r.on && r.w === 1080 && r.h === 1350, `picture ${JSON.stringify(r)}`);
-  ['New Testament in 30 Days', 'of 30', 'Just read: Matthew 1–9', 'Come read along!', 'fbckjv.app/KJVBible', 'Faith Baptist Church'].forEach(w => assert(r.t.includes(w), `missing "${w}": ${r.t}`));
+  ['New Testament in 30 Days', 'of 30', 'Just read: Matthew 1–9', 'Come read along!', 'fbckjv.app/KJVBible', 'KJVBible App'].forEach(w => assert(r.t.includes(w), `missing "${w}": ${r.t}`));
   assert(!r.out.length, `off the card: ${r.out}`);
   assert(/day 1 of 30\. Come read along! https:\/\/fbckjv\.app\/KJVBible\/$/.test(await p.evaluate(() => planShareText(plansData().list[0]))), 'the message has no link');
   // the longest days and names stay on the card
@@ -1144,7 +1144,7 @@ check('notebook: Copy carries bold, italics and headings; verses as bold referen
   assert(!/blockquote|contenteditable|class=|<h\d|>>|\*\*/.test(r.html), `formatted copy should be clean, with no heading styles (Telegram Premium): ${r.html}`);
   assert(r.text && r.text.includes('God our refuge'.toUpperCase()), 'the plain-text copy should still be there');
   assert(/GOD OUR REFUGE\n\nWe are safe in Christ\.\n\n    “For God hath/.test(r.text), `shared text should keep a blank line between paragraphs: ${JSON.stringify(r.text)}`);
-  assert(!/Faith Baptist Church/.test(r.html + r.text), 'a copied study should end with the study, no signature line');
+  assert(!/Faith Baptist Church|KJVBible App/.test(r.html + r.text), 'a copied study should end with the study, no signature line');
 });
 
 check('Sword Drill: a verse just mastered rests a month before review', async p => {
@@ -1567,14 +1567,14 @@ check('verse card: no quote marks, every line inside the margins, the church foo
         quotes: drawn.some(d => /[“”"]/.test(d.txt)),
         over: body.filter(d => d.x + d.w > W - PAD + 0.5).map(d => d.txt),
         lines: body.length,
-        footer: drawn.map(d => d.txt).filter(t => /fbckjv\.app|Faith Baptist|King James Version|KJV/.test(t))
+        footer: drawn.map(d => d.txt).filter(t => /fbckjv\.app|KJVBible App|Faith Baptist|King James Version|KJV/.test(t))
       };
     }, orient);
     assert(r.lines > 1, `${orient}: the verse should be drawn in lines`);
     assert(!r.quotes, `${orient}: the card should have no quote marks`);
     assert(!r.loose.length, `${orient}: lines were broken in a different face than they are drawn in: ${r.loose.join(' | ')}`);
     assert(!r.over.length, `${orient}: lines run past the right margin: ${r.over.join(' | ')}`);
-    assert(r.footer.includes('fbckjv.app/KJVBible') && r.footer.includes('Faith Baptist Church of Plymouth County'), `${orient}: the footer should carry the church's name and fbckjv.app/KJVBible`);
+    assert(r.footer.includes('fbckjv.app/KJVBible') && r.footer.includes('KJVBible App') && !r.footer.some(t => /Faith Baptist/.test(t)), `${orient}: the footer should carry the app's name (not the church's) and fbckjv.app/KJVBible`);
     assert(!r.footer.some(t => /^KJV$|King James Version/.test(t)), `${orient}: the address names the KJV; the card needn't say it again`);
   }
 });

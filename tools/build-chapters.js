@@ -52,7 +52,7 @@ function page({title, desc, canon, crumbs, body, ld}){
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canon}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="FBC KJV Bible">
+<meta property="og:site_name" content="KJVBible App">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
@@ -73,7 +73,7 @@ ${THEME_JS}
 ${body}
 </main>
 <footer>
-<p><a href="../">FBC KJV Bible</a> — the King James Bible, free on every device: no download, no account, no ads. From Faith Baptist Church.</p>
+<p><a href="../">KJVBible App</a> — the King James Bible, free on every device: no download, no account, no ads.</p>
 <p class="pd">The King James Version (1769 text) is in the public domain.</p>
 </footer>
 </body>
@@ -99,11 +99,11 @@ fs.writeFileSync(path.join(OUT, 'index.html'), page({
   title: 'The King James Bible (KJV) — read online free',
   desc: 'Read the whole King James Bible online, free: all 66 books and 1,189 chapters of the Authorized Version, from Genesis to Revelation.',
   canon: SITE + 'kjv/index.html',
-  crumbs: '<a href="../">FBC KJV Bible</a> › The King James Bible',
+  crumbs: '<a href="../">KJVBible App</a> › The King James Bible',
   body: `<h1>The King James Bible</h1>
 <p class="lead">All 66 books of the Authorized King James Version. Choose a book to read — or <a href="../">open the app</a> to highlight, save, listen and memorize as you go.</p>
 ${testament('Old Testament', all.slice(0, 39))}${testament('New Testament', all.slice(39))}`,
-  ld: crumbLD([['FBC KJV Bible', SITE], ['The King James Bible', SITE + 'kjv/index.html']]),
+  ld: crumbLD([['KJVBible App', SITE], ['The King James Bible', SITE + 'kjv/index.html']]),
 }));
 
 let pages = 1;
